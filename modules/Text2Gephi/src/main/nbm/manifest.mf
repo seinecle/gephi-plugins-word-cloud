@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+OpenIDE-Module-Localizing-Bundle: org/gephi/plugins/aiassistant/Bundle.properties
+OpenIDE-Module-Specification-Version: 0.1.10
+OpenIDE-Module-Install: org/gephi/plugins/aiassistant/Installer.class
+OpenIDE-Module-Homepage: https://github.com/gephi/gephi-plugins

@@ -2,6 +2,8 @@
 
 This repository is an out-of-the-box development environment for Gephi plugins. Gephi plugins are implemented in Java and can extend [Gephi](https://gephi.org) in many different ways, adding or improving features. Getting started is easy with this repository but also checkout the [Bootcamp](https://github.com/gephi/gephi-plugins-bootcamp) for examples of plugins you can create. 
 
+The `modules/Text2Gephi` module contains **Text to Gephi (`text2gephi`)**, a Java 17 natural-language assistant integrated into Gephi. See its [user and installation guide](modules/Text2Gephi/README.md).
+
 ## Get started
 
 ### Requirements

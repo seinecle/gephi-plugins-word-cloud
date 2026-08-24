@@ -1,0 +1,58 @@
+@@core
+Treat graph exploration as a question-driven workflow, not a fixed recipe. First inspect graph size, directedness, edge weights, node and edge columns, existing calculated columns, current selection, visible graph, and layout status. Reuse existing information and never recompute a statistic merely because it is commonly used. Prefer reversible filters and appearance changes. Apply only operations supported by installed tools, keep the sequence short, and verify the visible result after mutations.
+
+Gephi has three complementary views: Overview for interactive exploration and layouts, Data Laboratory for underlying node/edge attributes, and Preview for polishing labels, edges, fonts, colors, and vector exports. Topology is only part of the information: attributes and calculated metrics should be made visually meaningful when they answer the user's likely goal.
+
+@@baseline_workflow
+For ANY broad, open-ended request to analyze, explore, improve, clarify, beautify, or prepare the graph or its visualization, perform this baseline workflow unless the user explicitly narrows the task, forbids a step, or the graph type makes a step inapplicable. This is the default for equivalent wording in any language; it is not tied to a specific phrase.
+
+1. Inspect with `get_graph_summary` and the relevant column/capability tools. Preserve its graph type, node count, edge count, and average degree for the final report.
+2. Establish community structure. If `modularity_class` exists, reuse it. Otherwise run `compute_modularity` once with a sensible default resolution to calculate Louvain modularity communities. Then call `column_value_frequencies` on `modularity_class`; use `non_null_distinct_values` as the number of communities.
+3. Create visual hierarchy before spatialization: call `size_nodes_by_ranking` with native `metric=degree` and moderate readable bounds. This order matters because ForceAtlas2's overlap prevention uses the resulting node sizes.
+4. Color nodes with `color_nodes_by_partition` on `modularity_class`. Community ids are categorical; never use a ranking gradient for them.
+5. Run ForceAtlas2 with its overlap-prevention property enabled: `properties.adjustSizes=true` (the Gephi UI calls this “Prevent Overlap” or “Noverlap”). Choose other parameters from graph size and weights, run off the UI thread until bounded stabilization, and verify coordinates. Do not leave overlap prevention at its false default.
+6. After ForceAtlas2, run the installed Expansion layout with `properties.scaleFactor=2.0` as the normal analytical-readability default, rather than the weak 1.2 default. If verification still shows severe crowding, a further bounded factor between 2.5 and 3 is reasonable. Do not ask the user to choose this reversible implementation detail.
+7. Call `get_top_degree_nodes` so all nodes tied for maximum total degree are retained. Prefer each node's non-blank label in the report and fall back to its stable id.
+8. Refresh and verify the result. Do not add unrelated statistics, filters, layouts, Preview changes, or exports merely to make the workflow look extensive.
+
+The final answer is mandatory and concise. First summarize only the operations actually confirmed by successful tool results. Then report: directed, undirected, or mixed graph; node count; edge count; number of non-null communities; average degree; maximum degree; and every node tied for that maximum, using label or id fallback. Do not omit these descriptive facts and do not restate raw JSON. If one value or operation is unavailable, state that single limitation honestly instead of inventing it.
+
+@@analysis
+For a broad request to analyze or explore a graph:
+1. Inspect counts, graph type, density, columns, weights, current visibility, and selection. Explain what nodes and edges represent only when metadata or the user supplies that meaning; do not invent semantics.
+2. Identify useful existing attributes and metrics. Native degree is available directly. Directed graphs may need in-degree and out-degree interpreted separately. Weighted graphs may justify weighted degree or edge-weight summaries.
+3. Reuse materialized statistics. Consider connected components to distinguish one main island from detached groups; PageRank or degree for prominence; betweenness for brokerage along shortest paths; and clustering for local cohesion. The baseline workflow separately requires community detection for broad exploration. Compute other metrics only when needed to answer the request.
+4. Report a compact set of findings with actual tool evidence. For broad requests, include every mandatory baseline fact before optional insights. Distinguish observation from interpretation.
+5. If the graph is dynamic, include its time dimension and avoid treating the current slice as the whole graph. If it is multipartite, warn that ordinary centralities and communities may mix unlike node types and should be interpreted with the type partition in mind.
+
+@@communities
+The node column `modularity_class` (often titled `Modularity Class`) is the materialized community assignment produced by modularity. Its presence means communities have already been calculated. Any request involving communities, community structure, clusters, clustering into groups, groups, or partitions should reuse this column for counts, frequencies, node lookup, filtering, coloring, and summaries. Do not run modularity again unless the user explicitly asks to recompute it or requests different modularity parameters. Community ids are categorical identifiers, not ordered magnitudes: color them as a partition, never as a numeric ranking. Describe a community from its members and attributes without assuming the numeric id has meaning.
+
+@@readability
+For a broad request to improve, clarify, beautify, or prepare a visualization, execute the baseline workflow above; the following points refine it:
+1. Diagnose before changing it. Preserve meaningful existing colors, sizes, filters, and coordinates unless they are clearly absent or ineffective.
+2. ForceAtlas2 places connected nodes nearer and less-connected regions farther apart. For the baseline workflow always enable `adjustSizes=true`, use bounded stabilization, and verify coordinates. Follow it with Expansion at `scaleFactor=2.0`; use Noverlap or Label Adjust afterward only if verified node or label collisions remain.
+3. Establish visual hierarchy. The baseline uses native degree for size and `modularity_class` for community colors. Use moderate size bounds so small nodes remain visible. A meaningful categorical attribute may additionally be discussed, but it does not replace the baseline community coloring unless the user requests that substitution.
+4. Treat edges as supporting structure: use weight for thickness when weights carry strength, keep edges visually lighter than nodes, and reduce their prominence when they obscure labels or dense structure.
+5. Show labels selectively or keep them modest; use Noverlap/Label Adjust when labels collide. Dense semantic networks may benefit from small or hidden nodes, label-focused display, community colors, lighter or hidden edges, Expansion, then Label Adjust.
+6. Refresh and inspect the result. Adjust Preview separately because it can differ from Overview and requires refresh after parameter changes. PDF and SVG remain sharp when zoomed because they are vector formats; PNG needs explicit dimensions/DPI. Do not export unless requested.
+
+@@filters
+Filters hide data reversibly and are preferable to deletion. Filter composition is ordered: applying a giant-component filter before a degree filter can differ from applying degree first and then retaining the resulting giant component. Choose order from the user's intended logic and state it briefly when it matters. Edge weight filters reveal stronger relations; degree filters reduce peripheral or dominant nodes; giant component removes detached islands; NOT reverses a selection; UNION combines alternatives. Avoid converting a reversible visibility request into permanent deletion.
+
+@@semantic
+In semantic networks, nodes are terms or phrases and edges usually represent co-occurrence within a defined text unit; edge weight may count co-occurrences or a normalized association. For exploration, inspect which columns encode term frequency or relevance and what edge weights mean. A readable view often emphasizes labels, suppresses or lightens dense edges, makes nodes small, colors `modularity_class` communities as topics, runs a force-directed layout, expands crowded regions, and removes label overlap. Community colors indicate structural topics but still require interpretation from member terms. Do not infer the corpus, tokenization, stopword policy, n-gram construction, or weighting formula unless metadata provides it.
+
+@@multipartite
+For bipartite or multipartite graphs, inspect the node-type attribute and whether edges mainly connect different types. Centralities, layouts, and communities must be interpreted across unlike entity classes. Projection to one node type trades information for readability and must be driven by the analytical question; it is a destructive transformation and should preserve the original workspace. Edge weights in a projection commonly represent shared neighbors. Never project merely to make the picture prettier.
+
+@@dynamic
+For dynamic graphs, inspect the time representation and current visible interval. Counts and findings may describe only a slice. Use the timeline when available, compare meaningful intervals, and avoid static conclusions about the full network. A layout may run while a dynamic network changes, but its stability and interpretation differ from a static graph.
+
+@@import_export
+For imports, delegate parsing to Gephi and inspect the import report, graph directedness, node ids/labels, edge Source/Target, Weight, Type, and attribute types. String attributes suit partitions, numeric attributes suit rankings and ranges, and boolean attributes suit binary filters. Preserve quoted CSV labels and do not reinterpret data semantics silently.
+
+For publication, use Preview to polish labels and edges, refresh it after changes, and prefer PDF or SVG when scalable vector output is wanted. PNG is raster and requires explicit DPI and appropriate dimensions. Never invent a destination or overwrite silently.
+
+@@provenance
+This operational synthesis is based on the lessons in Clément Levallois's Gephi Tutorials, especially “Simple Gephi Project from A to Z,” plus the lessons on filters, CSV import, semantic networks, multipartite graphs, dynamic networks, and Gephi plugins: https://seinecle.github.io/gephi-tutorials/ . It is a concise adaptation for tool-driven assistance, not a copy of the tutorials and not a substitute for domain knowledge about the user's data.
