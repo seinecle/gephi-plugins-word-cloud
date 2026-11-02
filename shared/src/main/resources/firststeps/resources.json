@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cowo",
+    "name": "CoWo",
+    "url": "https://nocodefunctions.com/cowo/cowo.html",
+    "purpose": "Terms linked by co-occurrence, not interpersonal relation extraction",
+    "inputs": "TXT/PDF documents",
+    "outputs": "GEXF",
+    "access": "Small-input free tier, currently up to 500 lines; larger jobs require credits and may need Google sign-in. Recheck site limits.",
+    "verified": "2026-09-28",
+    "provenance": [
+      "https://nocodefunctions.com/i18n/text_en.json",
+      "https://nocodefunctions.com/api/config/limits"
+    ]
+  },
+  {
+    "id": "gaze",
+    "name": "Gaze / Cooc",
+    "url": "https://nocodefunctions.com/cooc/cooc.html",
+    "purpose": "Connect terms appearing on the same comma-separated list row",
+    "inputs": "TXT/CSV/XLSX lists; review structure",
+    "outputs": "GEXF",
+    "access": "Small-input free tier currently up to 100 lines; larger jobs require credits/sign-in. Gaze is the engine, not a separate hosted upload tool.",
+    "verified": "2026-09-28",
+    "provenance": [
+      "https://nocodefunctions.com/cooc/cooc-help.html",
+      "https://nocodefunctions.com/api/config/limits"
+    ]
+  },
+  {
+    "id": "similarity",
+    "name": "Similarity Computer / Sim",
+    "url": "https://nocodefunctions.com/sim/sim.html",
+    "purpose": "Connect entities sharing attributes, not necessarily real-world relationships",
+    "inputs": "TXT/CSV/XLSX, entity then associated attributes per row",
+    "outputs": "GEXF",
+    "access": "Small-input free tier currently up to 100 lines; larger jobs require credits/sign-in. The verified current tool is called Sim; it serves the requested Similarity Computer use case. A historical rename is not asserted.",
+    "verified": "2026-09-28",
+    "provenance": [
+      "https://nocodefunctions.com/sim/sim-help.html",
+      "https://nocodefunctions.com/api/config/limits"
+    ]
+  },
+  {
+    "id": "vosviewer",
+    "name": "VOSviewer",
+    "url": "https://www.vosviewer.com",
+    "purpose": "Construct bibliographic networks, then save network as GML or Pajek for Gephi",
+    "inputs": "Supported bibliographic database/reference-manager files and APIs",
+    "outputs": "GML/Pajek network, not arbitrary native map/network TXT",
+    "access": "Software freely usable, source databases/APIs may have separate access restrictions; no automatic integration.",
+    "verified": "2026-09-28",
+    "provenance": [
+      "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.21.pdf",
+      "https://www.vosviewer.com/download"
+    ]
+  }
+]

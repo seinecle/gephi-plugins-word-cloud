@@ -1,0 +1,1353 @@
+{
+  "nodes": [
+    "Napoleon",
+    "Myriel",
+    "MlleBaptistine",
+    "MmeMagloire",
+    "CountessDeLo",
+    "Geborand",
+    "Champtercier",
+    "Cravatte",
+    "Count",
+    "OldMan",
+    "Valjean",
+    "Labarre",
+    "Marguerite",
+    "MmeDeR",
+    "Isabeau",
+    "Gervais",
+    "Listolier",
+    "Tholomyes",
+    "Fameuil",
+    "Blacheville",
+    "Favourite",
+    "Dahlia",
+    "Zephine",
+    "Fantine",
+    "MmeThenardier",
+    "Thenardier",
+    "Cosette",
+    "Javert",
+    "Fauchelevent",
+    "Bamatabois",
+    "Perpetue",
+    "Simplice",
+    "Scaufflaire",
+    "Woman1",
+    "Judge",
+    "Champmathieu",
+    "Brevet",
+    "Chenildieu",
+    "Cochepaille",
+    "Pontmercy",
+    "Boulatruelle",
+    "Eponine",
+    "Anzelma",
+    "Woman2",
+    "MotherInnocent",
+    "Gribier",
+    "MmeBurgon",
+    "Jondrette",
+    "Gavroche",
+    "Gillenormand",
+    "Magnon",
+    "MlleGillenormand",
+    "MmePontmercy",
+    "MlleVaubois",
+    "LtGillenormand",
+    "Marius",
+    "BaronessT",
+    "Mabeuf",
+    "Enjolras",
+    "Combeferre",
+    "Prouvaire",
+    "Feuilly",
+    "Courfeyrac",
+    "Bahorel",
+    "Bossuet",
+    "Joly",
+    "Grantaire",
+    "MotherPlutarch",
+    "Gueulemer",
+    "Babet",
+    "Claquesous",
+    "Montparnasse",
+    "Toussaint",
+    "Child1",
+    "Child2",
+    "Brujon",
+    "MmeHucheloup"
+  ],
+  "edges": [
+    {
+      "source": "Napoleon",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "MlleBaptistine",
+      "target": "Myriel",
+      "weight": 8
+    },
+    {
+      "source": "MmeMagloire",
+      "target": "Myriel",
+      "weight": 10
+    },
+    {
+      "source": "MmeMagloire",
+      "target": "MlleBaptistine",
+      "weight": 6
+    },
+    {
+      "source": "CountessDeLo",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "Geborand",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "Champtercier",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "Cravatte",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "Count",
+      "target": "Myriel",
+      "weight": 2
+    },
+    {
+      "source": "OldMan",
+      "target": "Myriel",
+      "weight": 1
+    },
+    {
+      "source": "Valjean",
+      "target": "Labarre",
+      "weight": 1
+    },
+    {
+      "source": "Valjean",
+      "target": "MmeMagloire",
+      "weight": 3
+    },
+    {
+      "source": "Valjean",
+      "target": "MlleBaptistine",
+      "weight": 3
+    },
+    {
+      "source": "Valjean",
+      "target": "Myriel",
+      "weight": 5
+    },
+    {
+      "source": "Marguerite",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "MmeDeR",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Isabeau",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Gervais",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Listolier",
+      "target": "Tholomyes",
+      "weight": 4
+    },
+    {
+      "source": "Fameuil",
+      "target": "Tholomyes",
+      "weight": 4
+    },
+    {
+      "source": "Fameuil",
+      "target": "Listolier",
+      "weight": 4
+    },
+    {
+      "source": "Blacheville",
+      "target": "Tholomyes",
+      "weight": 4
+    },
+    {
+      "source": "Blacheville",
+      "target": "Listolier",
+      "weight": 4
+    },
+    {
+      "source": "Blacheville",
+      "target": "Fameuil",
+      "weight": 4
+    },
+    {
+      "source": "Favourite",
+      "target": "Tholomyes",
+      "weight": 3
+    },
+    {
+      "source": "Favourite",
+      "target": "Listolier",
+      "weight": 3
+    },
+    {
+      "source": "Favourite",
+      "target": "Fameuil",
+      "weight": 3
+    },
+    {
+      "source": "Favourite",
+      "target": "Blacheville",
+      "weight": 4
+    },
+    {
+      "source": "Dahlia",
+      "target": "Tholomyes",
+      "weight": 3
+    },
+    {
+      "source": "Dahlia",
+      "target": "Listolier",
+      "weight": 3
+    },
+    {
+      "source": "Dahlia",
+      "target": "Fameuil",
+      "weight": 3
+    },
+    {
+      "source": "Dahlia",
+      "target": "Blacheville",
+      "weight": 3
+    },
+    {
+      "source": "Dahlia",
+      "target": "Favourite",
+      "weight": 5
+    },
+    {
+      "source": "Zephine",
+      "target": "Tholomyes",
+      "weight": 3
+    },
+    {
+      "source": "Zephine",
+      "target": "Listolier",
+      "weight": 3
+    },
+    {
+      "source": "Zephine",
+      "target": "Fameuil",
+      "weight": 3
+    },
+    {
+      "source": "Zephine",
+      "target": "Blacheville",
+      "weight": 3
+    },
+    {
+      "source": "Zephine",
+      "target": "Favourite",
+      "weight": 4
+    },
+    {
+      "source": "Zephine",
+      "target": "Dahlia",
+      "weight": 4
+    },
+    {
+      "source": "Fantine",
+      "target": "Tholomyes",
+      "weight": 3
+    },
+    {
+      "source": "Fantine",
+      "target": "Listolier",
+      "weight": 3
+    },
+    {
+      "source": "Fantine",
+      "target": "Fameuil",
+      "weight": 3
+    },
+    {
+      "source": "Fantine",
+      "target": "Blacheville",
+      "weight": 3
+    },
+    {
+      "source": "Fantine",
+      "target": "Favourite",
+      "weight": 4
+    },
+    {
+      "source": "Fantine",
+      "target": "Dahlia",
+      "weight": 4
+    },
+    {
+      "source": "Fantine",
+      "target": "Zephine",
+      "weight": 4
+    },
+    {
+      "source": "Fantine",
+      "target": "Marguerite",
+      "weight": 2
+    },
+    {
+      "source": "Fantine",
+      "target": "Valjean",
+      "weight": 9
+    },
+    {
+      "source": "MmeThenardier",
+      "target": "Fantine",
+      "weight": 2
+    },
+    {
+      "source": "MmeThenardier",
+      "target": "Valjean",
+      "weight": 7
+    },
+    {
+      "source": "Thenardier",
+      "target": "MmeThenardier",
+      "weight": 13
+    },
+    {
+      "source": "Thenardier",
+      "target": "Fantine",
+      "weight": 1
+    },
+    {
+      "source": "Thenardier",
+      "target": "Valjean",
+      "weight": 12
+    },
+    {
+      "source": "Cosette",
+      "target": "MmeThenardier",
+      "weight": 4
+    },
+    {
+      "source": "Cosette",
+      "target": "Valjean",
+      "weight": 31
+    },
+    {
+      "source": "Cosette",
+      "target": "Tholomyes",
+      "weight": 1
+    },
+    {
+      "source": "Cosette",
+      "target": "Thenardier",
+      "weight": 1
+    },
+    {
+      "source": "Javert",
+      "target": "Valjean",
+      "weight": 17
+    },
+    {
+      "source": "Javert",
+      "target": "Fantine",
+      "weight": 5
+    },
+    {
+      "source": "Javert",
+      "target": "Thenardier",
+      "weight": 5
+    },
+    {
+      "source": "Javert",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "Javert",
+      "target": "Cosette",
+      "weight": 1
+    },
+    {
+      "source": "Fauchelevent",
+      "target": "Valjean",
+      "weight": 8
+    },
+    {
+      "source": "Fauchelevent",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Bamatabois",
+      "target": "Fantine",
+      "weight": 1
+    },
+    {
+      "source": "Bamatabois",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Bamatabois",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Perpetue",
+      "target": "Fantine",
+      "weight": 1
+    },
+    {
+      "source": "Simplice",
+      "target": "Perpetue",
+      "weight": 2
+    },
+    {
+      "source": "Simplice",
+      "target": "Valjean",
+      "weight": 3
+    },
+    {
+      "source": "Simplice",
+      "target": "Fantine",
+      "weight": 2
+    },
+    {
+      "source": "Simplice",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Scaufflaire",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Woman1",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Woman1",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Judge",
+      "target": "Valjean",
+      "weight": 3
+    },
+    {
+      "source": "Judge",
+      "target": "Bamatabois",
+      "weight": 2
+    },
+    {
+      "source": "Champmathieu",
+      "target": "Valjean",
+      "weight": 3
+    },
+    {
+      "source": "Champmathieu",
+      "target": "Judge",
+      "weight": 3
+    },
+    {
+      "source": "Champmathieu",
+      "target": "Bamatabois",
+      "weight": 2
+    },
+    {
+      "source": "Brevet",
+      "target": "Judge",
+      "weight": 2
+    },
+    {
+      "source": "Brevet",
+      "target": "Champmathieu",
+      "weight": 2
+    },
+    {
+      "source": "Brevet",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Brevet",
+      "target": "Bamatabois",
+      "weight": 1
+    },
+    {
+      "source": "Chenildieu",
+      "target": "Judge",
+      "weight": 2
+    },
+    {
+      "source": "Chenildieu",
+      "target": "Champmathieu",
+      "weight": 2
+    },
+    {
+      "source": "Chenildieu",
+      "target": "Brevet",
+      "weight": 2
+    },
+    {
+      "source": "Chenildieu",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Chenildieu",
+      "target": "Bamatabois",
+      "weight": 1
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Judge",
+      "weight": 2
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Champmathieu",
+      "weight": 2
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Brevet",
+      "weight": 2
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Chenildieu",
+      "weight": 2
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Cochepaille",
+      "target": "Bamatabois",
+      "weight": 1
+    },
+    {
+      "source": "Pontmercy",
+      "target": "Thenardier",
+      "weight": 1
+    },
+    {
+      "source": "Boulatruelle",
+      "target": "Thenardier",
+      "weight": 1
+    },
+    {
+      "source": "Eponine",
+      "target": "MmeThenardier",
+      "weight": 2
+    },
+    {
+      "source": "Eponine",
+      "target": "Thenardier",
+      "weight": 3
+    },
+    {
+      "source": "Anzelma",
+      "target": "Eponine",
+      "weight": 2
+    },
+    {
+      "source": "Anzelma",
+      "target": "Thenardier",
+      "weight": 2
+    },
+    {
+      "source": "Anzelma",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "Woman2",
+      "target": "Valjean",
+      "weight": 3
+    },
+    {
+      "source": "Woman2",
+      "target": "Cosette",
+      "weight": 1
+    },
+    {
+      "source": "Woman2",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "MotherInnocent",
+      "target": "Fauchelevent",
+      "weight": 3
+    },
+    {
+      "source": "MotherInnocent",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Gribier",
+      "target": "Fauchelevent",
+      "weight": 2
+    },
+    {
+      "source": "MmeBurgon",
+      "target": "Jondrette",
+      "weight": 1
+    },
+    {
+      "source": "Gavroche",
+      "target": "MmeBurgon",
+      "weight": 2
+    },
+    {
+      "source": "Gavroche",
+      "target": "Thenardier",
+      "weight": 1
+    },
+    {
+      "source": "Gavroche",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Gavroche",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Gillenormand",
+      "target": "Cosette",
+      "weight": 3
+    },
+    {
+      "source": "Gillenormand",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "Magnon",
+      "target": "Gillenormand",
+      "weight": 1
+    },
+    {
+      "source": "Magnon",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "MlleGillenormand",
+      "target": "Gillenormand",
+      "weight": 9
+    },
+    {
+      "source": "MlleGillenormand",
+      "target": "Cosette",
+      "weight": 2
+    },
+    {
+      "source": "MlleGillenormand",
+      "target": "Valjean",
+      "weight": 2
+    },
+    {
+      "source": "MmePontmercy",
+      "target": "MlleGillenormand",
+      "weight": 1
+    },
+    {
+      "source": "MmePontmercy",
+      "target": "Pontmercy",
+      "weight": 1
+    },
+    {
+      "source": "MlleVaubois",
+      "target": "MlleGillenormand",
+      "weight": 1
+    },
+    {
+      "source": "LtGillenormand",
+      "target": "MlleGillenormand",
+      "weight": 2
+    },
+    {
+      "source": "LtGillenormand",
+      "target": "Gillenormand",
+      "weight": 1
+    },
+    {
+      "source": "LtGillenormand",
+      "target": "Cosette",
+      "weight": 1
+    },
+    {
+      "source": "Marius",
+      "target": "MlleGillenormand",
+      "weight": 6
+    },
+    {
+      "source": "Marius",
+      "target": "Gillenormand",
+      "weight": 12
+    },
+    {
+      "source": "Marius",
+      "target": "Pontmercy",
+      "weight": 1
+    },
+    {
+      "source": "Marius",
+      "target": "LtGillenormand",
+      "weight": 1
+    },
+    {
+      "source": "Marius",
+      "target": "Cosette",
+      "weight": 21
+    },
+    {
+      "source": "Marius",
+      "target": "Valjean",
+      "weight": 19
+    },
+    {
+      "source": "Marius",
+      "target": "Tholomyes",
+      "weight": 1
+    },
+    {
+      "source": "Marius",
+      "target": "Thenardier",
+      "weight": 2
+    },
+    {
+      "source": "Marius",
+      "target": "Eponine",
+      "weight": 5
+    },
+    {
+      "source": "Marius",
+      "target": "Gavroche",
+      "weight": 4
+    },
+    {
+      "source": "BaronessT",
+      "target": "Gillenormand",
+      "weight": 1
+    },
+    {
+      "source": "BaronessT",
+      "target": "Marius",
+      "weight": 1
+    },
+    {
+      "source": "Mabeuf",
+      "target": "Marius",
+      "weight": 1
+    },
+    {
+      "source": "Mabeuf",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Mabeuf",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Enjolras",
+      "target": "Marius",
+      "weight": 7
+    },
+    {
+      "source": "Enjolras",
+      "target": "Gavroche",
+      "weight": 7
+    },
+    {
+      "source": "Enjolras",
+      "target": "Javert",
+      "weight": 6
+    },
+    {
+      "source": "Enjolras",
+      "target": "Mabeuf",
+      "weight": 1
+    },
+    {
+      "source": "Enjolras",
+      "target": "Valjean",
+      "weight": 4
+    },
+    {
+      "source": "Combeferre",
+      "target": "Enjolras",
+      "weight": 15
+    },
+    {
+      "source": "Combeferre",
+      "target": "Marius",
+      "weight": 5
+    },
+    {
+      "source": "Combeferre",
+      "target": "Gavroche",
+      "weight": 6
+    },
+    {
+      "source": "Combeferre",
+      "target": "Mabeuf",
+      "weight": 2
+    },
+    {
+      "source": "Prouvaire",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Prouvaire",
+      "target": "Enjolras",
+      "weight": 4
+    },
+    {
+      "source": "Prouvaire",
+      "target": "Combeferre",
+      "weight": 2
+    },
+    {
+      "source": "Feuilly",
+      "target": "Gavroche",
+      "weight": 2
+    },
+    {
+      "source": "Feuilly",
+      "target": "Enjolras",
+      "weight": 6
+    },
+    {
+      "source": "Feuilly",
+      "target": "Prouvaire",
+      "weight": 2
+    },
+    {
+      "source": "Feuilly",
+      "target": "Combeferre",
+      "weight": 5
+    },
+    {
+      "source": "Feuilly",
+      "target": "Mabeuf",
+      "weight": 1
+    },
+    {
+      "source": "Feuilly",
+      "target": "Marius",
+      "weight": 1
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Marius",
+      "weight": 9
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Enjolras",
+      "weight": 17
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Combeferre",
+      "weight": 13
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Gavroche",
+      "weight": 7
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Mabeuf",
+      "weight": 2
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Feuilly",
+      "weight": 6
+    },
+    {
+      "source": "Courfeyrac",
+      "target": "Prouvaire",
+      "weight": 3
+    },
+    {
+      "source": "Bahorel",
+      "target": "Combeferre",
+      "weight": 5
+    },
+    {
+      "source": "Bahorel",
+      "target": "Gavroche",
+      "weight": 5
+    },
+    {
+      "source": "Bahorel",
+      "target": "Courfeyrac",
+      "weight": 6
+    },
+    {
+      "source": "Bahorel",
+      "target": "Mabeuf",
+      "weight": 2
+    },
+    {
+      "source": "Bahorel",
+      "target": "Enjolras",
+      "weight": 4
+    },
+    {
+      "source": "Bahorel",
+      "target": "Feuilly",
+      "weight": 3
+    },
+    {
+      "source": "Bahorel",
+      "target": "Prouvaire",
+      "weight": 2
+    },
+    {
+      "source": "Bahorel",
+      "target": "Marius",
+      "weight": 1
+    },
+    {
+      "source": "Bossuet",
+      "target": "Marius",
+      "weight": 5
+    },
+    {
+      "source": "Bossuet",
+      "target": "Courfeyrac",
+      "weight": 12
+    },
+    {
+      "source": "Bossuet",
+      "target": "Gavroche",
+      "weight": 5
+    },
+    {
+      "source": "Bossuet",
+      "target": "Bahorel",
+      "weight": 4
+    },
+    {
+      "source": "Bossuet",
+      "target": "Enjolras",
+      "weight": 10
+    },
+    {
+      "source": "Bossuet",
+      "target": "Feuilly",
+      "weight": 6
+    },
+    {
+      "source": "Bossuet",
+      "target": "Prouvaire",
+      "weight": 2
+    },
+    {
+      "source": "Bossuet",
+      "target": "Combeferre",
+      "weight": 9
+    },
+    {
+      "source": "Bossuet",
+      "target": "Mabeuf",
+      "weight": 1
+    },
+    {
+      "source": "Bossuet",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Joly",
+      "target": "Bahorel",
+      "weight": 5
+    },
+    {
+      "source": "Joly",
+      "target": "Bossuet",
+      "weight": 7
+    },
+    {
+      "source": "Joly",
+      "target": "Gavroche",
+      "weight": 3
+    },
+    {
+      "source": "Joly",
+      "target": "Courfeyrac",
+      "weight": 5
+    },
+    {
+      "source": "Joly",
+      "target": "Enjolras",
+      "weight": 5
+    },
+    {
+      "source": "Joly",
+      "target": "Feuilly",
+      "weight": 5
+    },
+    {
+      "source": "Joly",
+      "target": "Prouvaire",
+      "weight": 2
+    },
+    {
+      "source": "Joly",
+      "target": "Combeferre",
+      "weight": 5
+    },
+    {
+      "source": "Joly",
+      "target": "Mabeuf",
+      "weight": 1
+    },
+    {
+      "source": "Joly",
+      "target": "Marius",
+      "weight": 2
+    },
+    {
+      "source": "Grantaire",
+      "target": "Bossuet",
+      "weight": 3
+    },
+    {
+      "source": "Grantaire",
+      "target": "Enjolras",
+      "weight": 3
+    },
+    {
+      "source": "Grantaire",
+      "target": "Combeferre",
+      "weight": 1
+    },
+    {
+      "source": "Grantaire",
+      "target": "Courfeyrac",
+      "weight": 2
+    },
+    {
+      "source": "Grantaire",
+      "target": "Joly",
+      "weight": 2
+    },
+    {
+      "source": "Grantaire",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Grantaire",
+      "target": "Bahorel",
+      "weight": 1
+    },
+    {
+      "source": "Grantaire",
+      "target": "Feuilly",
+      "weight": 1
+    },
+    {
+      "source": "Grantaire",
+      "target": "Prouvaire",
+      "weight": 1
+    },
+    {
+      "source": "MotherPlutarch",
+      "target": "Mabeuf",
+      "weight": 3
+    },
+    {
+      "source": "Gueulemer",
+      "target": "Thenardier",
+      "weight": 5
+    },
+    {
+      "source": "Gueulemer",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Gueulemer",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "Gueulemer",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Gueulemer",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Gueulemer",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Babet",
+      "target": "Thenardier",
+      "weight": 6
+    },
+    {
+      "source": "Babet",
+      "target": "Gueulemer",
+      "weight": 6
+    },
+    {
+      "source": "Babet",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Babet",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "Babet",
+      "target": "Javert",
+      "weight": 2
+    },
+    {
+      "source": "Babet",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Babet",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Claquesous",
+      "target": "Thenardier",
+      "weight": 4
+    },
+    {
+      "source": "Claquesous",
+      "target": "Babet",
+      "weight": 4
+    },
+    {
+      "source": "Claquesous",
+      "target": "Gueulemer",
+      "weight": 4
+    },
+    {
+      "source": "Claquesous",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Claquesous",
+      "target": "MmeThenardier",
+      "weight": 1
+    },
+    {
+      "source": "Claquesous",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Claquesous",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Claquesous",
+      "target": "Enjolras",
+      "weight": 1
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Babet",
+      "weight": 2
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Gueulemer",
+      "weight": 2
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Claquesous",
+      "weight": 2
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Montparnasse",
+      "target": "Thenardier",
+      "weight": 1
+    },
+    {
+      "source": "Toussaint",
+      "target": "Cosette",
+      "weight": 2
+    },
+    {
+      "source": "Toussaint",
+      "target": "Javert",
+      "weight": 1
+    },
+    {
+      "source": "Toussaint",
+      "target": "Valjean",
+      "weight": 1
+    },
+    {
+      "source": "Child1",
+      "target": "Gavroche",
+      "weight": 2
+    },
+    {
+      "source": "Child2",
+      "target": "Gavroche",
+      "weight": 2
+    },
+    {
+      "source": "Child2",
+      "target": "Child1",
+      "weight": 3
+    },
+    {
+      "source": "Brujon",
+      "target": "Babet",
+      "weight": 3
+    },
+    {
+      "source": "Brujon",
+      "target": "Gueulemer",
+      "weight": 3
+    },
+    {
+      "source": "Brujon",
+      "target": "Thenardier",
+      "weight": 3
+    },
+    {
+      "source": "Brujon",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "Brujon",
+      "target": "Eponine",
+      "weight": 1
+    },
+    {
+      "source": "Brujon",
+      "target": "Claquesous",
+      "weight": 1
+    },
+    {
+      "source": "Brujon",
+      "target": "Montparnasse",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Bossuet",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Joly",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Grantaire",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Bahorel",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Courfeyrac",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Gavroche",
+      "weight": 1
+    },
+    {
+      "source": "MmeHucheloup",
+      "target": "Enjolras",
+      "weight": 1
+    }
+  ]
+}

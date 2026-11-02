@@ -1,3 +1,5 @@
+> Historical internal implementation reference. The current product and supported beginner workflow are documented in the repository README and docs/. General chat/MCP described below is not exposed by the first-steps panel.
+
 # Tool catalogue
 
 Every entry below is created from a `ToolDefinition`. The same definition (name, description, JSON input schema, risk, availability, cancellation flag, and output limit) feeds OpenAI, Anthropic, compatible endpoints, MCP, and the integrated activity UI.

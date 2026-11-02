@@ -1,3 +1,5 @@
+> Historical internal implementation reference. The current product and supported beginner workflow are documented in the repository README and docs/. General chat/MCP described below is not exposed by the first-steps panel.
+
 # Text to Gephi architecture
 
 ## Modules and responsibilities

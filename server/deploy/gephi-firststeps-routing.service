@@ -1,0 +1,42 @@
+[Unit]
+Description=Gephi assistant for your first steps routing service
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=gephi-firststeps
+Group=gephi-firststeps
+WorkingDirectory=/opt/gephi-firststeps/current
+# PID1 reads the original mode0600 credential, exposes it only to this service.
+LoadCredential=typesafe.properties:/home/waouh/gephiassistant/private/private.properties
+# Same underlying operator ledger, not a copied or additional budget directory.
+BindPaths=/home/waouh/gephiassistant/private/runtime/routing:/var/lib/gephi-firststeps-routing
+StateDirectory=gephi-firststeps-routing
+StateDirectoryMode=0700
+ExecStartPre=/usr/bin/mountpoint -q /var/lib/gephi-firststeps-routing
+ExecStart=/usr/lib/jvm/temurin-17-jdk-amd64/bin/java -Xms32m -Xmx128m -Drouting.config=/etc/gephi-firststeps/routing.properties -jar /opt/gephi-firststeps/current/routing-server-0.2.1.jar
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/gephi-firststeps-routing
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=256M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

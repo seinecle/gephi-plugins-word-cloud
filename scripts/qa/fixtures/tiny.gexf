@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gexf xmlns="http://www.gexf.net/1.2draft" version="1.2"><graph defaultedgetype="directed"><nodes><node id="a" label="Alice"/><node id="b" label="Bob"/></nodes><edges><edge id="ab" source="a" target="b" weight="2"/></edges></graph></gexf>

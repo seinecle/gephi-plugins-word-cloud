@@ -1,0 +1,36 @@
+# TEMPLATE ONLY: select a real hostname, certificate and key before installation.
+# http{} scope; choose unique zone names to avoid unrelated services.
+limit_req_zone $binary_remote_addr zone=gephi_intent_ip:1m rate=10r/m;
+limit_conn_zone $binary_remote_addr zone=gephi_intent_conn:1m;
+
+server {
+    listen 443 ssl;
+    server_name REPLACE_WITH_REAL_HOSTNAME;
+    ssl_certificate REPLACE_WITH_CERTIFICATE_PATH;
+    ssl_certificate_key REPLACE_WITH_KEY_PATH;
+    client_max_body_size 16k;
+    client_body_timeout 5s;
+    client_header_timeout 5s;
+    send_timeout 15s;
+
+    location = /v1/intent {
+        limit_except POST { deny all; }
+        limit_req zone=gephi_intent_ip burst=3 nodelay;
+        limit_conn gephi_intent_conn 3;
+        proxy_pass http://127.0.0.1:9065;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For "";
+        proxy_set_header Authorization "";
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 15s;
+        proxy_send_timeout 5s;
+        proxy_request_buffering on;
+        # Avoid IP/text retention in proxy access logs.
+        access_log off;
+    }
+    location = /health {
+        proxy_pass http://127.0.0.1:9065;
+        access_log off;
+    }
+    location / { return 404; }
+}

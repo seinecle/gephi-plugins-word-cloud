@@ -1,0 +1,1234 @@
+{
+  "version": "firststeps-1",
+  "start": "start",
+  "steps": [
+    {
+      "id": "start",
+      "content": {
+        "en": {
+          "title": "Welcome",
+          "text": "Let’s work towards your first result together. Where would you like to start?",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Bienvenue",
+          "text": "Avançons ensemble vers un premier résultat. Où en êtes-vous ?",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "explore",
+          "label": {
+            "en": "My network is already open in Gephi: help me explore it.",
+            "fr": "Mon réseau est déjà ouvert dans Gephi : aidez-moi à l'explorer."
+          },
+          "intent": "My network is already open in Gephi: help me explore it.",
+          "target": "understand",
+          "action": "inspect"
+        },
+        {
+          "id": "open",
+          "label": {
+            "en": "I have a network: help me open it in Gephi.",
+            "fr": "J'ai un réseau : aidez-moi à l'ouvrir dans Gephi."
+          },
+          "intent": "I have a network: help me open it in Gephi.",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "create",
+          "label": {
+            "en": "I don’t have a network yet: help me create one.",
+            "fr": "Je n'ai pas encore de réseau : aidez-moi à en créer un."
+          },
+          "intent": "I don’t have a network yet: help me create one.",
+          "target": "create",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "understand",
+      "failure": "empty",
+      "cancellation": "start",
+      "recovery": "empty",
+      "postcondition": "verified",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "empty",
+      "content": {
+        "en": {
+          "title": "No network to explore yet",
+          "text": "There is nothing to show yet. Open a file or create your first network. Your existing work is kept.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Pas encore de réseau à explorer",
+          "text": "Il n’y a rien à afficher pour le moment. Ouvrez un fichier ou créez votre premier réseau. Votre travail existant est conservé.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "check",
+          "label": {
+            "en": "Check the current network",
+            "fr": "Vérifier le réseau actuel"
+          },
+          "intent": "Recheck current graph after restoring visibility or creating nodes",
+          "target": "understand",
+          "action": "inspect"
+        },
+        {
+          "id": "open",
+          "label": {
+            "en": "Open a network",
+            "fr": "Ouvrir un réseau"
+          },
+          "intent": "Open a network",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "create",
+          "label": {
+            "en": "Create a network",
+            "fr": "Créer un réseau"
+          },
+          "intent": "Create a network",
+          "target": "create",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "understand",
+      "failure": "empty",
+      "cancellation": "empty",
+      "recovery": "empty",
+      "postcondition": "nonempty visible graph rechecked locally",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "open",
+      "content": {
+        "en": {
+          "title": "Open a network",
+          "text": "Choose your file. Save your work before opening a .gephi project. When adding a network, choose a new workspace and read Gephi’s report. With a CSV table, check that each row says which elements are linked.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Ouvrir un réseau",
+          "text": "Choisissez votre fichier. Enregistrez votre travail avant d’ouvrir un projet .gephi. Pour ajouter un réseau, choisissez un nouvel espace de travail et lisez le rapport de Gephi. Avec un tableau CSV, vérifiez que chaque ligne indique quels éléments sont reliés.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "choose",
+          "label": {
+            "en": "Choose a file…",
+            "fr": "Choisir un fichier…"
+          },
+          "intent": "Choose a file…",
+          "target": "importCheck",
+          "action": "import"
+        },
+        {
+          "id": "table",
+          "label": {
+            "en": "My table has no relationships yet",
+            "fr": "Ma table ne décrit pas encore des liens"
+          },
+          "intent": "My table has no relationships yet",
+          "target": "table",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "importCheck",
+      "failure": "open",
+      "cancellation": "open",
+      "recovery": "open",
+      "postcondition": "native import initiated, NOT successful until user review and nonempty graph check",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "importCheck",
+      "content": {
+        "en": {
+          "title": "Check the opened network",
+          "text": "Finish opening the file in Gephi, then read the report: some rows may be missing or contain errors. In a table of links, Source and Target identify the two linked elements. Check the result before continuing.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Vérifier le réseau ouvert",
+          "text": "Terminez les étapes d’ouverture du fichier dans Gephi, puis lisez le rapport : certaines lignes peuvent manquer ou contenir des erreurs. Avec un tableau de liens, les colonnes Source et Target indiquent les deux éléments reliés. Vérifiez le résultat avant de continuer.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "check",
+          "label": {
+            "en": "Report read — check the network",
+            "fr": "Rapport lu — vérifier le réseau"
+          },
+          "intent": "I reviewed the report — check loaded graph",
+          "target": "understand",
+          "action": "inspect"
+        },
+        {
+          "id": "again",
+          "label": {
+            "en": "Choose another file",
+            "fr": "Choisir un autre fichier"
+          },
+          "intent": "Choose another file",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "help",
+          "label": {
+            "en": "CSV example and guidance",
+            "fr": "Exemple et conseils CSV"
+          },
+          "intent": "CSV example and guidance",
+          "target": "csvHelp",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "understand",
+      "failure": "importCheck",
+      "cancellation": "importCheck",
+      "recovery": "importCheck",
+      "postcondition": "active graph nonempty; native report reviewed by user, no claim of full source fidelity",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "csvHelp",
+      "content": {
+        "en": {
+          "title": "A small table of links",
+          "text": "Each row in a CSV file can describe a link. For example, the header Source,Target,Type followed by alice,bob,Undirected links Alice and Bob without an arrow. Choose “Edges table” when importing into Gephi. Check the preview and report; cancel if the columns are not recognized correctly.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Un petit tableau de liens",
+          "text": "Dans un fichier CSV, chaque ligne peut décrire un lien. Exemple : l’en-tête Source,Target,Type, puis la ligne alice,bob,Undirected relie Alice à Bob sans flèche. Choisissez « Table des liens » dans l’import de Gephi. Vérifiez l’aperçu et le rapport ; annulez si les colonnes ne sont pas correctement reconnues.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "file",
+          "label": {
+            "en": "Choose my CSV file",
+            "fr": "Choisir mon CSV"
+          },
+          "intent": "Choose my CSV file",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "check",
+          "label": {
+            "en": "Check my progress",
+            "fr": "Vérifier ma progression"
+          },
+          "intent": "Check my progress",
+          "target": "understand",
+          "action": "inspect"
+        }
+      ],
+      "prerequisite": "none",
+      "success": "open",
+      "failure": "csvHelp",
+      "cancellation": "csvHelp",
+      "recovery": "csvHelp",
+      "postcondition": "verified",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "create",
+      "content": {
+        "en": {
+          "title": "Create a first network",
+          "text": "What would you like to build your network from?",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Créer un premier réseau",
+          "text": "À partir de quoi souhaitez-vous construire votre réseau ?",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "texts",
+          "label": {
+            "en": "Texts",
+            "fr": "Des textes"
+          },
+          "intent": "Texts",
+          "target": "texts",
+          "action": null
+        },
+        {
+          "id": "table",
+          "label": {
+            "en": "A table of data",
+            "fr": "Une table de données"
+          },
+          "intent": "A table of data",
+          "target": "table",
+          "action": null
+        },
+        {
+          "id": "online",
+          "label": {
+            "en": "An online source",
+            "fr": "Une source en ligne"
+          },
+          "intent": "An online source",
+          "target": "online",
+          "action": null
+        },
+        {
+          "id": "manual",
+          "label": {
+            "en": "A few people and relationships",
+            "fr": "Quelques personnes et relations"
+          },
+          "intent": "A few people and relationships",
+          "target": "manual",
+          "action": null
+        },
+        {
+          "id": "discover",
+          "label": {
+            "en": "I just want to discover Gephi",
+            "fr": "Je veux simplement découvrir Gephi"
+          },
+          "intent": "I just want to discover Gephi",
+          "target": "example",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "texts",
+      "content": {
+        "en": {
+          "title": "Create a network from texts",
+          "text": "CoWo links words that appear together in TXT or PDF documents. These links do not describe relationships between people. Download the resulting GEXF file, then come back to open it here. Check the access conditions before sending your documents.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Créer un réseau à partir de textes",
+          "text": "CoWo relie les mots qui apparaissent ensemble dans vos textes TXT ou PDF. Ces liens ne décrivent pas des relations entre personnes. Téléchargez le fichier GEXF obtenu, puis revenez l’ouvrir ici. Vérifiez les conditions d’accès avant d’envoyer vos documents.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "cowo",
+          "label": {
+            "en": "Open CoWo instructions",
+            "fr": "Ouvrir CoWo"
+          },
+          "intent": "Open CoWo instructions",
+          "target": "handoff",
+          "action": "resource:cowo"
+        },
+        {
+          "id": "file",
+          "label": {
+            "en": "I already have a network file",
+            "fr": "J’ai déjà un fichier réseau"
+          },
+          "intent": "I already have a network file",
+          "target": "open",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "handoff",
+      "failure": "texts",
+      "cancellation": "texts",
+      "recovery": "texts",
+      "postcondition": "verified",
+      "provenance": "https://nocodefunctions.com/cowo/cowo.html",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "table",
+      "content": {
+        "en": {
+          "title": "Create a network from a table",
+          "text": "Does your table already say who is linked to whom? Open it directly in Gephi. Otherwise, Cooc links words on the same row; Sim links elements with things in common. Similarity does not prove a real relationship. These tools may require an account and credits for large files.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Créer un réseau à partir d’un tableau",
+          "text": "Votre tableau indique déjà qui est relié à qui ? Ouvrez-le directement dans Gephi. Sinon, Cooc relie les mots présents sur une même ligne ; Sim relie les éléments qui ont des caractéristiques en commun. Se ressembler ne prouve pas une relation réelle. Ces outils peuvent demander un compte et des crédits pour les grands fichiers.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "edges",
+          "label": {
+            "en": "My table already has links",
+            "fr": "Ma table contient déjà des liens"
+          },
+          "intent": "My table already has edges",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "gaze",
+          "label": {
+            "en": "Cooc — words on the same row",
+            "fr": "Cooc — mots d’une même ligne"
+          },
+          "intent": "Gaze / Cooc — terms on list rows",
+          "target": "handoff",
+          "action": "resource:gaze"
+        },
+        {
+          "id": "similarity",
+          "label": {
+            "en": "Sim — elements with things in common",
+            "fr": "Sim — éléments qui se ressemblent"
+          },
+          "intent": "Similarity Computer / Sim — shared attributes",
+          "target": "handoff",
+          "action": "resource:similarity"
+        }
+      ],
+      "prerequisite": "none",
+      "success": "open",
+      "failure": "table",
+      "cancellation": "table",
+      "recovery": "table",
+      "postcondition": "verified",
+      "provenance": "https://nocodefunctions.com/sim/sim-help.html",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "online",
+      "content": {
+        "en": {
+          "title": "An online source",
+          "text": "Is your data about publications, their authors or their references?",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Une source en ligne",
+          "text": "Vos données concernent-elles des publications, leurs auteurs ou leurs références ?",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "yes",
+          "label": {
+            "en": "Yes, authors or publications",
+            "fr": "Oui, des auteurs ou publications"
+          },
+          "intent": "Yes, bibliographic",
+          "target": "bibliographic",
+          "action": null
+        },
+        {
+          "id": "no",
+          "label": {
+            "en": "No",
+            "fr": "Non"
+          },
+          "intent": "No",
+          "target": "onlineEnd",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "bibliographic",
+      "content": {
+        "en": {
+          "title": "Link authors or publications",
+          "text": "VOSviewer can create networks from publication data, for example linking authors who wrote together. Choose what your links should mean. Use “Save network” in VOSviewer with GML or Pajek (.net), then open that file in Gephi. Access to the data may be limited.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Relier des auteurs ou des publications",
+          "text": "VOSviewer peut créer un réseau à partir de données sur les publications : par exemple, relier les auteurs qui ont écrit ensemble. Choisissez ce que vos liens doivent représenter. Dans VOSviewer, utilisez « Save network » au format GML ou Pajek (.net), puis ouvrez ce fichier dans Gephi. L’accès aux données peut être limité.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "vosviewer",
+          "label": {
+            "en": "Open VOSviewer",
+            "fr": "Ouvrir VOSviewer"
+          },
+          "intent": "Open VOSviewer",
+          "target": "handoff",
+          "action": "resource:vosviewer"
+        },
+        {
+          "id": "file",
+          "label": {
+            "en": "I now have a file",
+            "fr": "J’ai maintenant un fichier"
+          },
+          "intent": "I now have a file",
+          "target": "open",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "handoff",
+      "failure": "bibliographic",
+      "cancellation": "bibliographic",
+      "recovery": "bibliographic",
+      "postcondition": "verified",
+      "provenance": "https://www.vosviewer.com/documentation/Manual_VOSviewer_1.6.21.pdf",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "onlineEnd",
+      "content": {
+        "en": {
+          "title": "Prepare your network file",
+          "text": "Choose what you want to show, such as people, then the links between them. Obtain data you have the right to use and prepare a GEXF, GraphML or CSV links file. This assistant does not collect website data: return here when your file is ready.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Préparer votre fichier réseau",
+          "text": "Choisissez ce que vous voulez représenter, par exemple des personnes, puis les liens entre ces éléments. Obtenez des données que vous avez le droit d’utiliser et préparez un fichier GEXF, GraphML ou un tableau CSV de liens. Cet assistant ne collecte pas les données des sites : revenez ici quand votre fichier est prêt.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "start",
+          "label": {
+            "en": "Back to start",
+            "fr": "Retour au début"
+          },
+          "intent": "Back to start",
+          "target": "start",
+          "action": null
+        },
+        {
+          "id": "file",
+          "label": {
+            "en": "I now have a file",
+            "fr": "J’ai maintenant un fichier"
+          },
+          "intent": "I now have a file",
+          "target": "open",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": true,
+      "automatic": null
+    },
+    {
+      "id": "handoff",
+      "content": {
+        "en": {
+          "title": "Return with your file",
+          "text": "Create and download your network with this tool, then come back to open it here. Your progress is kept on your computer. External tools have their own access and privacy conditions.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Revenir avec votre fichier",
+          "text": "Créez et téléchargez votre réseau avec cet outil, puis revenez ici pour l’ouvrir. Votre progression est conservée sur votre ordinateur. Les outils externes ont leurs propres conditions d’accès et de confidentialité.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "file",
+          "label": {
+            "en": "I have my file",
+            "fr": "J’ai mon fichier"
+          },
+          "intent": "I have my file",
+          "target": "open",
+          "action": null
+        },
+        {
+          "id": "instructions",
+          "label": {
+            "en": "Show instructions again",
+            "fr": "Revoir les instructions"
+          },
+          "intent": "Show instructions again",
+          "target": "handoff",
+          "action": null
+        },
+        {
+          "id": "start",
+          "label": {
+            "en": "Back to start",
+            "fr": "Retour au début"
+          },
+          "intent": "Back to start",
+          "target": "start",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": true,
+      "automatic": null
+    },
+    {
+      "id": "manual",
+      "content": {
+        "en": {
+          "title": "Create a network with Alice and Bob",
+          "text": "Create a new workspace to keep your current network safe. In Data Laboratory, use “Add node” to create Alice, then Bob: enter their names in Label. Gephi assigns each an identifier automatically. Then use “Add edge” to link them. Choose a link with an arrow if direction matters, or without one if the relationship goes both ways.",
+          "why": "Alice and Bob are the two elements of your network. The link represents the relationship you chose. Recheck helps find what is missing without creating it for you."
+        },
+        "fr": {
+          "title": "Créer un réseau avec Alice et Bob",
+          "text": "Créez un nouvel espace de travail pour préserver votre réseau actuel. Dans le Laboratoire de données, utilisez « Ajouter un nœud » pour créer Alice, puis Bob : entrez leur nom dans Label. Gephi leur attribue un identifiant automatiquement. Ensuite, utilisez « Ajouter un lien » pour les relier. Choisissez un lien avec une flèche si le sens compte, ou sans flèche si la relation va dans les deux sens.",
+          "why": "Alice et Bob sont les deux éléments de votre réseau. Le lien indique la relation que vous avez choisie. Vérifier vous aide à repérer ce qui manque, sans le créer à votre place."
+        }
+      },
+      "choices": [
+        {
+          "id": "new",
+          "label": {
+            "en": "Create an empty new workspace",
+            "fr": "Créer un nouvel espace vide"
+          },
+          "intent": "Create an empty new workspace",
+          "target": "manual",
+          "action": "newWorkspace"
+        },
+        {
+          "id": "check",
+          "label": {
+            "en": "Check my progress",
+            "fr": "Vérifier ma progression"
+          },
+          "intent": "Check my progress",
+          "target": "understand",
+          "action": "inspect"
+        }
+      ],
+      "prerequisite": "none",
+      "success": "manual",
+      "failure": "manual",
+      "cancellation": "manual",
+      "recovery": "manual",
+      "postcondition": "verified",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "example",
+      "content": {
+        "en": {
+          "title": "Meet Les Misérables",
+          "text": "This network shows 77 characters from Victor Hugo’s novel. Its 254 links record appearances together, not necessarily friendships. You can load this example without Internet. It opens in a new workspace without replacing your network.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Découvrir Les Misérables",
+          "text": "Ce réseau représente 77 personnages du roman de Victor Hugo. Ses 254 liens indiquent des apparitions ensemble, pas nécessairement des amitiés. Vous pouvez charger cet exemple sans Internet. Il s’ouvre dans un nouvel espace de travail, sans remplacer votre réseau.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "load",
+          "label": {
+            "en": "Load example in a new workspace",
+            "fr": "Charger l’exemple dans un nouvel espace"
+          },
+          "intent": "Load example in a new workspace",
+          "target": "understand",
+          "action": "example"
+        },
+        {
+          "id": "back",
+          "label": {
+            "en": "Choose another source",
+            "fr": "Choisir une autre source"
+          },
+          "intent": "Choose another source",
+          "target": "create",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": "understand",
+      "failure": "example",
+      "cancellation": "example",
+      "recovery": "example",
+      "postcondition": "verified",
+      "provenance": "https://networkx.org/documentation/stable/reference/generated/networkx.generators.social.les_miserables_graph.html",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "understand",
+      "content": {
+        "en": {
+          "title": "Understand your network",
+          "text": "What do the elements in your network represent: people, places, words? What does a link between them mean? You can write this down using the button below, or go straight to exploring. The counts distinguish the whole network from the part currently visible.",
+          "why": "The same drawing can represent very different things. Knowing what the elements and links mean helps avoid mistaken interpretations."
+        },
+        "fr": {
+          "title": "Comprendre votre réseau",
+          "text": "Que représentent les éléments de votre réseau : des personnes, des lieux, des mots ? Et que signifie un lien entre eux ? Vous pouvez le noter avec le bouton ci-dessous, ou passer directement à l’exploration. Les nombres affichés distinguent tout le réseau de la partie actuellement visible.",
+          "why": "Un même dessin peut représenter des choses très différentes. Savoir ce que signifient les éléments et les liens aide à éviter les mauvaises interprétations."
+        }
+      },
+      "choices": [
+        {
+          "id": "guided",
+          "label": {
+            "en": "Recommended guided exploration",
+            "fr": "Exploration guidée recommandée"
+          },
+          "intent": "Recommended guided exploration",
+          "target": "layout",
+          "action": null
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Choose a step",
+            "fr": "Choisir une étape"
+          },
+          "intent": "Skip meaning / choose a specific step",
+          "target": "menu",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "menu",
+      "content": {
+        "en": {
+          "title": "What would you like to improve?",
+          "text": "Choose one thing to do first. You can also change the network directly in Gephi, then click Recheck.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Que souhaitez-vous améliorer ?",
+          "text": "Choisissez une seule chose à faire pour commencer. Vous pouvez aussi modifier le réseau directement dans Gephi, puis cliquer sur Vérifier.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "layout",
+          "label": {
+            "en": "Arrange the elements",
+            "fr": "Mieux disposer les éléments"
+          },
+          "intent": "Arrange nodes",
+          "target": "layout",
+          "action": null
+        },
+        {
+          "id": "sizes",
+          "label": {
+            "en": "Highlight the most linked",
+            "fr": "Faire ressortir les plus reliés"
+          },
+          "intent": "Size nodes",
+          "target": "sizes",
+          "action": null
+        },
+        {
+          "id": "communities",
+          "label": {
+            "en": "Color the groups",
+            "fr": "Colorer les groupes"
+          },
+          "intent": "Color communities",
+          "target": "communities",
+          "action": null
+        },
+        {
+          "id": "readability",
+          "label": {
+            "en": "Show names",
+            "fr": "Afficher les noms"
+          },
+          "intent": "Readability",
+          "target": "readability",
+          "action": null
+        },
+        {
+          "id": "export",
+          "label": {
+            "en": "Export an image",
+            "fr": "Exporter une image"
+          },
+          "intent": "Export an image",
+          "target": "export",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "layout",
+      "content": {
+        "en": {
+          "title": "Arrange the elements more clearly",
+          "text": "ForceAtlas2 moves the elements to help you see how they are linked. It does not add or remove links. Try a first arrangement and look at the result: you can adjust it later. You can request a stop; it may take a few moments.",
+          "why": "This arrangement changes only element positions. Two elements close on screen are not necessarily close in real life. For a large network, use Gephi’s Layout panel."
+        },
+        "fr": {
+          "title": "Mieux disposer les éléments",
+          "text": "ForceAtlas2 déplace les éléments pour aider à voir comment ils sont reliés. Cela ne crée ni ne supprime de liens. Lancez un premier placement, puis regardez le résultat : vous pourrez l’ajuster. Vous pouvez demander l’arrêt ; il peut prendre quelques instants.",
+          "why": "Ce placement change seulement la position des éléments. Deux éléments proches sur l’écran ne sont pas forcément proches dans la réalité. Pour un grand réseau, utilisez le panneau Spatialisation de Gephi."
+        }
+      },
+      "choices": [
+        {
+          "id": "run",
+          "label": {
+            "en": "Try this arrangement",
+            "fr": "Essayer ce placement"
+          },
+          "intent": "Run this layout",
+          "target": "sizes",
+          "action": "layout"
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Skip this step",
+            "fr": "Passer cette étape"
+          },
+          "intent": "Skip layout",
+          "target": "sizes",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": "sizes",
+      "failure": "layout",
+      "cancellation": "layout",
+      "recovery": "layout",
+      "postcondition": "finite coordinates, unchanged node/edge counts, not cancelled",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "sizes",
+      "content": {
+        "en": {
+          "title": "Highlight the most linked elements",
+          "text": "The more links an element has, the larger it will appear. This helps you spot the most linked elements, not necessarily the most important ones. If your links have arrows, you can count all links, just those coming in or those going out. Only the size of visible elements changes; no links are removed.",
+          "why": "Size here shows the number of links. In a network of characters, for example, it helps you see who is linked to many others. It does not tell you who matters most in the story."
+        },
+        "fr": {
+          "title": "Faire ressortir les éléments les plus reliés",
+          "text": "Plus un élément a de liens, plus il apparaîtra grand. Cela permet de repérer les éléments les plus reliés, pas forcément les plus importants. Si vos liens ont des flèches, vous pouvez compter tous les liens, seulement ceux qui arrivent ou ceux qui partent. Seule la taille des éléments visibles change ; aucun lien n’est supprimé.",
+          "why": "La taille sert ici à montrer le nombre de liens. Par exemple, dans un réseau de personnages, elle permet de voir lesquels sont reliés à beaucoup d’autres. Elle ne dit pas lesquels comptent le plus dans l’histoire."
+        }
+      },
+      "choices": [
+        {
+          "id": "total",
+          "label": {
+            "en": "Count all links",
+            "fr": "Compter tous les liens"
+          },
+          "intent": "Total degree",
+          "target": "communities",
+          "action": "degree"
+        },
+        {
+          "id": "incoming",
+          "label": {
+            "en": "Count links coming in",
+            "fr": "Compter les liens qui arrivent"
+          },
+          "intent": "Incoming degree (directed only)",
+          "target": "communities",
+          "action": "inDegree"
+        },
+        {
+          "id": "outgoing",
+          "label": {
+            "en": "Count links going out",
+            "fr": "Compter les liens qui partent"
+          },
+          "intent": "Outgoing degree (directed only)",
+          "target": "communities",
+          "action": "outDegree"
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Keep the current sizes",
+            "fr": "Garder les tailles actuelles"
+          },
+          "intent": "Skip sizes",
+          "target": "communities",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": "communities",
+      "failure": "sizes",
+      "cancellation": "sizes",
+      "recovery": "sizes",
+      "postcondition": "finite sizes and verified degree range",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "communities",
+      "content": {
+        "en": {
+          "title": "Find groups",
+          "text": "Gephi looks for elements that are more linked to one another and gives each group a color. Colors help you read the network; they do not prove that the groups mean something in real life. Find groups now or reuse the ones already present, which may no longer match your network.",
+          "why": "A color helps recognize a group, not rank its importance. If you changed the network since the last search, existing groups may be out of date."
+        },
+        "fr": {
+          "title": "Repérer des groupes",
+          "text": "Gephi cherche des éléments qui sont davantage reliés entre eux et leur donne une couleur par groupe. Ces couleurs aident à lire le réseau : elles ne prouvent pas que les groupes ont un sens dans la réalité. Vous pouvez chercher les groupes maintenant ou réutiliser ceux déjà présents, qui peuvent ne plus correspondre à votre réseau.",
+          "why": "Une couleur sert à reconnaître un groupe, pas à lui donner une importance. Si vous avez changé le réseau depuis la dernière recherche, les groupes déjà présents peuvent être dépassés."
+        }
+      },
+      "choices": [
+        {
+          "id": "compute",
+          "label": {
+            "en": "Find and color the groups",
+            "fr": "Chercher et colorer les groupes"
+          },
+          "intent": "Compute and color communities",
+          "target": "readability",
+          "action": "communities"
+        },
+        {
+          "id": "reuse",
+          "label": {
+            "en": "Use existing groups",
+            "fr": "Utiliser les groupes déjà présents"
+          },
+          "intent": "Reuse existing categories (freshness uncertain)",
+          "target": "readability",
+          "action": "reuseCommunities"
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Skip groups",
+            "fr": "Passer les groupes"
+          },
+          "intent": "Skip communities",
+          "target": "readability",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": "readability",
+      "failure": "communities",
+      "cancellation": "communities",
+      "recovery": "communities",
+      "postcondition": "nonempty compatible categories; verified color count",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "readability",
+      "content": {
+        "en": {
+          "title": "Make your network easier to read",
+          "text": "Show the elements’ names to recognize them. You can also spread them a little if the network is too crowded. These choices remove no elements or links. Adjust name size in Gephi if needed.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Mieux lire votre réseau",
+          "text": "Affichez les noms des éléments pour les reconnaître. Vous pouvez aussi les écarter légèrement si le réseau est trop serré. Ces choix ne suppriment aucun élément ni aucun lien. Ajustez la taille des noms dans Gephi si nécessaire.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "labels",
+          "label": {
+            "en": "Show names",
+            "fr": "Afficher les noms"
+          },
+          "intent": "Show labels",
+          "target": "readResult",
+          "action": "labels"
+        },
+        {
+          "id": "spacing",
+          "label": {
+            "en": "Spread the elements a little",
+            "fr": "Écarter un peu les éléments"
+          },
+          "intent": "Spread nodes a little",
+          "target": "readResult",
+          "action": "spacing"
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Skip this step",
+            "fr": "Passer cette étape"
+          },
+          "intent": "Skip readability",
+          "target": "readResult",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": "readResult",
+      "failure": "readability",
+      "cancellation": "readability",
+      "recovery": "readability",
+      "postcondition": "requested labels/spacing verified",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "readResult",
+      "content": {
+        "en": {
+          "title": "Look at your result",
+          "text": "The record below recalls what you did here. Look at the network: is it easier to read? Size can show the number of links, and color the groups found. These clues help you explore; they are not enough to explain the network.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Regarder votre résultat",
+          "text": "Le bilan ci-dessous rappelle ce que vous avez fait ici. Regardez le réseau : est-il plus facile à lire ? La taille peut montrer le nombre de liens, et la couleur les groupes repérés. Ces indices aident à explorer ; ils ne suffisent pas à expliquer le réseau.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "adjust",
+          "label": {
+            "en": "Adjust one step",
+            "fr": "Ajuster une étape"
+          },
+          "intent": "Adjust one step",
+          "target": "menu",
+          "action": null
+        },
+        {
+          "id": "export",
+          "label": {
+            "en": "Export an image",
+            "fr": "Exporter une image"
+          },
+          "intent": "Export an image",
+          "target": "export",
+          "action": null
+        },
+        {
+          "id": "finish",
+          "label": {
+            "en": "Finish and view the record",
+            "fr": "Terminer et voir le bilan"
+          },
+          "intent": "Finish with a record",
+          "target": "finish",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "export",
+      "content": {
+        "en": {
+          "title": "Save an image",
+          "text": "Choose SVG for an image that stays sharp when enlarged, or PNG for an image that is easy to share. Then choose where to save it. If a file already exists, Gephi asks before replacing it. Back cannot recover a replaced file.",
+          "why": "An image lets you share the result. Save the Gephi project too so you can change your network later."
+        },
+        "fr": {
+          "title": "Enregistrer une image",
+          "text": "Choisissez SVG pour une image qui reste nette quand on l’agrandit, ou PNG pour une image facile à partager. Choisissez ensuite où l’enregistrer. Si le fichier existe déjà, Gephi vous demandera avant de le remplacer. Un fichier remplacé ne peut pas être récupéré avec Retour.",
+          "why": "L’image permet de partager le résultat. Enregistrez aussi le projet Gephi pour pouvoir modifier votre réseau plus tard."
+        }
+      },
+      "choices": [
+        {
+          "id": "svg",
+          "label": {
+            "en": "Save SVG…",
+            "fr": "Enregistrer un SVG…"
+          },
+          "intent": "Save SVG…",
+          "target": "finish",
+          "action": "exportSvg"
+        },
+        {
+          "id": "png",
+          "label": {
+            "en": "Save PNG…",
+            "fr": "Enregistrer un PNG…"
+          },
+          "intent": "Save PNG…",
+          "target": "finish",
+          "action": "exportPng"
+        },
+        {
+          "id": "skip",
+          "label": {
+            "en": "Finish without exporting",
+            "fr": "Terminer sans exporter"
+          },
+          "intent": "Finish without exporting",
+          "target": "finish",
+          "action": null
+        }
+      ],
+      "prerequisite": "graph",
+      "success": "finish",
+      "failure": "export",
+      "cancellation": "export",
+      "recovery": "export",
+      "postcondition": "valid nonempty file, destination verified",
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": false,
+      "automatic": null
+    },
+    {
+      "id": "finish",
+      "content": {
+        "en": {
+          "title": "Your first result",
+          "text": "To keep your network and its appearance for later, save the project with File → Save As. You can return to a step without rerunning what is already done. To do an action again, choose Repeat.",
+          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+        },
+        "fr": {
+          "title": "Votre premier résultat",
+          "text": "Pour retrouver votre réseau et sa présentation plus tard, enregistrez le projet avec Fichier → Enregistrer sous. Vous pouvez revenir à une étape sans relancer ce qui est déjà fait. Pour refaire une action, choisissez Répéter.",
+          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+        }
+      },
+      "choices": [
+        {
+          "id": "adjust",
+          "label": {
+            "en": "Adjust",
+            "fr": "Ajuster"
+          },
+          "intent": "Adjust",
+          "target": "menu",
+          "action": null
+        },
+        {
+          "id": "start",
+          "label": {
+            "en": "Change goal",
+            "fr": "Changer d’objectif"
+          },
+          "intent": "Change goal",
+          "target": "start",
+          "action": null
+        }
+      ],
+      "prerequisite": "none",
+      "success": null,
+      "failure": null,
+      "cancellation": null,
+      "recovery": null,
+      "postcondition": null,
+      "provenance": "https://seinecle.github.io/gephi-tutorials/",
+      "terminal": true,
+      "automatic": null
+    }
+  ]
+}
