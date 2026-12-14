@@ -6,9 +6,9 @@ See the [project README](../../README.md) for installation and all three offline
 mvn -B -ntp -f modules/Text2Gephi/pom.xml clean verify
 ```
 
-Installable artifact: `target/nbm/text2gephi-0.2.1.nbm`. Gephi 0.11.1, Java bytecode release 17.
+Installable artifact: `target/nbm/text2gephi-0.2.1.nbm`. Tested with Gephi 0.11.1 and 0.11.4, Java bytecode release 17.
 
-Native EN/FR/zh/IT/DE localization follows Gephi’s language setting. [Language selection, Italian launcher option and QA](../../docs/i18n.md). This local 0.2.1 build has not replaced the public 0.2.0 release.
+Native EN/FR/zh/IT/DE localization follows Gephi’s language setting. [Language selection, Italian launcher option and QA](../../docs/i18n.md). [Download](https://nocodefunctions.com/gephi-plugins/) · [First network](../../docs/first-network.md) · [Release process](../../docs/release.md).
 
 Historical `Text2Gephi`/`text2gephi` identifiers and saved provider credentials are retained for upgrade compatibility, but no competing general chat/provider setup is exposed. The beginner panel never invokes AgentEngine or enables MCP.
 

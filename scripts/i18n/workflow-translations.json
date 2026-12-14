@@ -3,7 +3,7 @@
     "start": {
       "title": "Willkommen",
       "text": "Erreichen wir gemeinsam ein erstes Ergebnis. Wo möchten Sie beginnen?",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Noch keine Datei? Mit der dritten Option können Sie Les Misérables offline ausprobieren. Zurück lässt Ihre Änderungen bestehen.",
       "choices": {
         "explore": "Mein Netzwerk ist schon in Gephi geöffnet: helfen Sie mir beim Erkunden.",
         "open": "Ich habe ein Netzwerk: helfen Sie mir, es in Gephi zu öffnen.",
@@ -13,7 +13,7 @@
     "empty": {
       "title": "Noch kein Netzwerk zum Erkunden",
       "text": "Es gibt noch nichts anzuzeigen. Öffnen Sie eine Datei oder erstellen Sie Ihr erstes Netzwerk. Ihre bisherige Arbeit bleibt erhalten.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Liegt Ihr Netzwerk in einem anderen Arbeitsbereich? Wählen Sie dessen Reiter. Ist die Gesamtzahl größer als null und die Ansicht leer, prüfen Sie die Filter.",
       "choices": {
         "check": "Das aktuelle Netzwerk prüfen",
         "open": "Ein Netzwerk öffnen",
@@ -23,7 +23,7 @@
     "open": {
       "title": "Ein Netzwerk öffnen",
       "text": "Wählen Sie Ihre Datei. Speichern Sie Ihre Arbeit, bevor Sie ein .gephi-Projekt öffnen. Wählen Sie für ein zusätzliches Netzwerk einen neuen Arbeitsbereich und lesen Sie Gephis Bericht. Prüfen Sie bei einer CSV-Tabelle, ob jede Zeile die verbundenen Elemente angibt.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Eine .gephi-Datei öffnet ein Projekt. Eine CSV mit Verbindungen braucht die Spalten Source und Target. Prüfen Sie in der Vorschau, ob beide getrennt erscheinen.",
       "choices": {
         "choose": "Datei auswählen…",
         "table": "Meine Tabelle enthält noch keine Beziehungen"
@@ -32,7 +32,7 @@
     "importCheck": {
       "title": "Das geöffnete Netzwerk prüfen",
       "text": "Beenden Sie das Öffnen der Datei in Gephi und lesen Sie den Bericht: Einige Zeilen können fehlen oder Fehler enthalten. In einer Tabelle mit Verbindungen geben Source und Target die beiden verbundenen Elemente an. Prüfen Sie das Ergebnis, bevor Sie fortfahren.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Vergleichen Sie den Bericht mit Ihrer Datei. Steht alles in einer Spalte, brechen Sie ab und wechseln Sie das Trennzeichen. Ein neuer Arbeitsbereich hält die Netzwerke getrennt.",
       "choices": {
         "check": "Bericht gelesen — Netzwerk prüfen",
         "again": "Andere Datei auswählen",
@@ -42,7 +42,7 @@
     "csvHelp": {
       "title": "Eine kleine Tabelle mit Verbindungen",
       "text": "Jede Zeile einer CSV-Datei kann eine Verbindung beschreiben. Die Kopfzeile Source,Target,Type mit der folgenden Zeile alice,bob,Undirected verbindet Alice und Bob ohne Pfeil. Wählen Sie beim Import in Gephi die Tabelle für Verbindungen. Prüfen Sie Vorschau und Bericht; brechen Sie ab, wenn die Spalten nicht richtig erkannt werden.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Verwenden Sie für jede Person immer dieselbe ID. Alice → Bob und Cara → Bob ergeben drei Personen und zwei Verbindungen. Bob steht in zwei Zeilen und zählt nur einmal.",
       "choices": {
         "file": "Meine CSV-Datei auswählen",
         "check": "Meinen Fortschritt prüfen"
@@ -51,19 +51,19 @@
     "create": {
       "title": "Ein erstes Netzwerk erstellen",
       "text": "Woraus möchten Sie Ihr Netzwerk aufbauen?",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Mit dem Beispiel können Sie sofort loslegen. Um die Dateneingabe zu üben, beginnen Sie mit zwei Personen und einer Verbindung.",
       "choices": {
+        "discover": "Les Misérables ausprobieren",
         "texts": "Texte",
         "table": "Eine Datentabelle",
         "online": "Eine Onlinequelle",
-        "manual": "Einige Personen und Beziehungen",
-        "discover": "Ich möchte Gephi einfach kennenlernen"
+        "manual": "Einige Personen und Beziehungen"
       }
     },
     "texts": {
       "title": "Ein Netzwerk aus Texten erstellen",
       "text": "CoWo verbindet Wörter, die in TXT- oder PDF-Dokumenten gemeinsam vorkommen. Diese Verbindungen beschreiben keine Beziehungen zwischen Menschen. Laden Sie die erzeugte GEXF-Datei herunter und öffnen Sie sie hier. Prüfen Sie die Zugangsbedingungen, bevor Sie Dokumente senden.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Wenn Paris und Rom zusammen auftauchen, sagt die Verbindung etwas über den Text aus. Für einen Direktflug bräuchten Sie eine andere Quelle.",
       "choices": {
         "cowo": "CoWo-Anleitung öffnen",
         "file": "Ich habe bereits eine Netzwerkdatei"
@@ -72,7 +72,7 @@
     "table": {
       "title": "Ein Netzwerk aus einer Tabelle erstellen",
       "text": "Steht in Ihrer Tabelle schon, wer mit wem verbunden ist? Öffnen Sie sie direkt in Gephi. Sonst verbindet Cooc Wörter aus derselben Zeile; Sim verbindet Elemente mit gemeinsamen Eigenschaften. Ähnlichkeit beweist keine echte Beziehung. Für große Dateien können ein Konto und Guthaben erforderlich sein.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Lesen Sie eine Zeile laut vor. „Alice schreibt Bob“ enthält schon eine Verbindung. „Alice mag Jazz“ kann helfen, Menschen mit ähnlichem Musikgeschmack zu verbinden.",
       "choices": {
         "edges": "Meine Tabelle enthält schon Verbindungen",
         "gaze": "Cooc — Wörter in derselben Zeile",
@@ -82,7 +82,7 @@
     "online": {
       "title": "Eine Onlinequelle",
       "text": "Geht es bei Ihren Daten um Veröffentlichungen, deren Autoren oder Literaturangaben?",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Bei einem Artikel können Sie die Personen verbinden, die ihn geschrieben haben. Bei Fahrten verbinden Sie Start und Ziel.",
       "choices": {
         "yes": "Ja, Autoren oder Veröffentlichungen",
         "no": "Nein"
@@ -91,7 +91,7 @@
     "bibliographic": {
       "title": "Autoren oder Veröffentlichungen verbinden",
       "text": "VOSviewer kann Netzwerke aus Veröffentlichungsdaten erstellen, etwa Autoren verbinden, die gemeinsam geschrieben haben. Wählen Sie die Bedeutung Ihrer Verbindungen. Nutzen Sie “Save network” in VOSviewer mit GML oder Pajek (.net) und öffnen Sie die Datei in Gephi. Der Datenzugang kann eingeschränkt sein.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Gemeinsame Autoren verbindet eine Linie ohne Pfeil. Ein Zitat führt vom zitierenden zum zitierten Artikel.",
       "choices": {
         "vosviewer": "VOSviewer öffnen",
         "file": "Ich habe jetzt eine Datei"
@@ -100,7 +100,7 @@
     "onlineEnd": {
       "title": "Ihre Netzwerkdatei vorbereiten",
       "text": "Wählen Sie, was Sie zeigen möchten, etwa Menschen, und die Verbindungen dazwischen. Verwenden Sie nur Daten, die Sie nutzen dürfen, und erstellen Sie eine GEXF-, GraphML- oder CSV-Datei mit Verbindungen. Dieser Assistent sammelt keine Websitedaten: Kehren Sie zurück, wenn Ihre Datei bereit ist.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Beginnen Sie mit einer überprüfbaren Verbindung. Tragen Sie für Zugfahrten den Startbahnhof in Source und den Zielbahnhof in Target ein.",
       "choices": {
         "start": "Zurück zum Anfang",
         "file": "Ich habe jetzt eine Datei"
@@ -109,7 +109,7 @@
     "handoff": {
       "title": "Mit Ihrer Datei zurückkehren",
       "text": "Erstellen Sie Ihr Netzwerk mit diesem Werkzeug und laden Sie es herunter. Kehren Sie zum Öffnen hierher zurück. Ihr Fortschritt bleibt auf Ihrem Computer. Externe Werkzeuge haben eigene Zugangs- und Datenschutzbedingungen.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Kehren Sie mit der heruntergeladenen Netzwerkdatei zurück. Ein Bildschirmfoto zeigt die Zeichnung. Gephi braucht die Elemente und Verbindungen.",
       "choices": {
         "file": "Ich habe meine Datei",
         "instructions": "Anleitung noch einmal anzeigen",
@@ -119,7 +119,7 @@
     "manual": {
       "title": "Ein Netzwerk mit Alice und Bob erstellen",
       "text": "Erstellen Sie einen neuen Arbeitsbereich, um Ihr bisheriges Netzwerk zu behalten. Legen Sie im Datenlabor Alice und Bob über die Schaltfläche zum Hinzufügen eines Elements an; tragen Sie ihre Namen ein. Gephi vergibt automatisch eine Kennung. Verbinden Sie die beiden dann über die Schaltfläche zum Hinzufügen einer Verbindung. Wählen Sie einen Pfeil, wenn die Richtung zählt, sonst eine Verbindung ohne Pfeil.",
-      "why": "Alice und Bob sind die zwei Elemente Ihres Netzwerks. Die Verbindung steht für die von Ihnen gewählte Beziehung. Prüfen hilft, Fehlendes zu finden, ohne es für Sie anzulegen.",
+      "why": "Tragen Sie den Anzeigenamen unter Label ein. Gephi unterscheidet Personen anhand ihrer ID. Für eine Nachricht von Alice an Bob ist Alice die Quelle und Bob das Ziel.",
       "choices": {
         "new": "Neuen leeren Arbeitsbereich erstellen",
         "check": "Meinen Fortschritt prüfen"
@@ -127,8 +127,8 @@
     },
     "example": {
       "title": "Les Misérables kennenlernen",
-      "text": "Dieses Netzwerk zeigt 77 Figuren aus Victor Hugos Roman. Die 254 Verbindungen stehen für gemeinsames Auftreten, nicht unbedingt für Freundschaft. Das Beispiel lässt sich ohne Internet laden. Es öffnet sich in einem neuen Arbeitsbereich und ersetzt Ihr Netzwerk nicht.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "text": "Welche Figur tritt mit den meisten anderen auf? Erkunden Sie 77 Figuren und 254 Verbindungen aus Victor Hugos Roman. Jede Verbindung steht für einen gemeinsamen Auftritt. Das Beispiel öffnet sich offline in einem neuen Arbeitsbereich.",
+      "why": "Zählen Sie alle Verbindungen und zeigen Sie die Namen an. Im vollständigen Beispiel liegt Valjean mit 36 Verbindungen vorn. Jedes Paar zählt einmal, auch wenn beide Figuren häufig zusammen auftreten. Sie könnten Rivalen sein.",
       "choices": {
         "load": "Beispiel in neuem Arbeitsbereich laden",
         "back": "Andere Quelle wählen"
@@ -136,7 +136,7 @@
     },
     "understand": {
       "title": "Ihr Netzwerk verstehen",
-      "text": "Was stellen die Elemente dar: Menschen, Orte, Wörter? Was bedeutet eine Verbindung zwischen ihnen? Sie können dies über die Schaltfläche unten notieren oder direkt mit dem Erkunden beginnen. Die Anzahlen unterscheiden das gesamte Netzwerk vom derzeit sichtbaren Teil.",
+      "text": "Wofür steht ein Element? Was bedeutet eine Verbindung? Halten Sie das hier fest oder beginnen Sie direkt mit der Erkundung.",
       "why": "Die gleiche Zeichnung kann sehr unterschiedliche Dinge darstellen. Die Bedeutung der Elemente und Verbindungen zu kennen hilft, Fehlinterpretationen zu vermeiden.",
       "choices": {
         "guided": "Empfohlene geführte Erkundung",
@@ -146,7 +146,7 @@
     "menu": {
       "title": "Was möchten Sie verbessern?",
       "text": "Wählen Sie zunächst eine Sache aus. Sie können das Netzwerk auch direkt in Gephi ändern und anschließend Prüfen wählen.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Überlagert sich alles? Ordnen Sie die Elemente zuerst an. Die Größe hilft beim Vergleich der Verbindungen. Namen zeigen, wer wer ist.",
       "choices": {
         "layout": "Elemente übersichtlicher anordnen",
         "sizes": "Stark verbundene Elemente hervorheben",
@@ -157,7 +157,7 @@
     },
     "layout": {
       "title": "Die Elemente übersichtlicher anordnen",
-      "text": "ForceAtlas2 verschiebt die Elemente, damit Sie ihre Verbindungen besser sehen. Es fügt keine Verbindungen hinzu und entfernt keine. Probieren Sie eine erste Anordnung und betrachten Sie das Ergebnis; Sie können sie später anpassen. Ein angeforderter Stopp kann einige Augenblicke dauern.",
+      "text": "ForceAtlas2 verschiebt die Elemente und erhält alle Verbindungen. Probieren Sie es aus. Wo liegen Elemente dicht beieinander? Sie können den Vorgang stoppen.",
       "why": "Die Anordnung ändert nur die Positionen der Elemente. Nähe auf dem Bildschirm bedeutet nicht unbedingt Nähe im wirklichen Leben. Nutzen Sie für große Netzwerke Gephis Layout-Bereich.",
       "choices": {
         "run": "Diese Anordnung ausprobieren",
@@ -166,8 +166,8 @@
     },
     "sizes": {
       "title": "Stark verbundene Elemente hervorheben",
-      "text": "Je mehr Verbindungen ein Element hat, desto größer wird es angezeigt. So erkennen Sie die am stärksten verbundenen Elemente, nicht unbedingt die wichtigsten. Bei Verbindungen mit Pfeilen können Sie alle, nur ankommende oder nur ausgehende zählen. Nur die Größe sichtbarer Elemente ändert sich; keine Verbindung wird entfernt.",
-      "why": "Die Größe zeigt hier die Anzahl der Verbindungen. In einem Figurennetzwerk erkennen Sie damit etwa, wer mit vielen anderen verbunden ist. Das sagt nicht, wer in der Geschichte am wichtigsten ist.",
+      "text": "Je mehr Verbindungen ein Element hat, desto größer erscheint es. Vergleichen Sie bei Nachrichten die Empfänger anhand eingehender und die Absender anhand ausgehender Verbindungen.",
+      "why": "Bei Alice → Bob und Cara → Bob hat Bob zwei eingehende Verbindungen. Alice und Cara haben je eine ausgehende Verbindung. Jede sichtbare Verbindung zählt unabhängig von ihrem Gewicht.",
       "choices": {
         "total": "Alle Verbindungen zählen",
         "incoming": "Ankommende Verbindungen zählen",
@@ -177,7 +177,7 @@
     },
     "communities": {
       "title": "Gruppen finden",
-      "text": "Gephi sucht Elemente, die stärker miteinander verbunden sind, und gibt jeder Gruppe eine Farbe. Farben helfen beim Lesen des Netzwerks; sie beweisen keine Bedeutung der Gruppen im wirklichen Leben. Suchen Sie neue Gruppen oder verwenden Sie vorhandene, die möglicherweise nicht mehr zum Netzwerk passen.",
+      "text": "Es gibt bereits Gruppen. Hat sich das Netzwerk geändert, suchen Sie erneut. Sonst können Sie die vorhandenen Gruppen zum Einfärben verwenden.",
       "why": "Eine Farbe kennzeichnet eine Gruppe, nicht deren Bedeutung. Nach Änderungen am Netzwerk können vorhandene Gruppen veraltet sein.",
       "choices": {
         "compute": "Gruppen finden und einfärben",
@@ -188,7 +188,7 @@
     "readability": {
       "title": "Ihr Netzwerk besser lesen",
       "text": "Blenden Sie die Namen der Elemente ein, um sie zu erkennen. Ist das Netzwerk zu dicht, können Sie die Elemente etwas auseinanderziehen. Es werden keine Elemente oder Verbindungen entfernt. Passen Sie bei Bedarf die Namensgröße in Gephi an.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Überlappen sich Namen, zoomen Sie zuerst hinein. Mehr Abstand verändert die Positionen. Ergänzen Sie fehlende Namen im Datenlabor unter Label und wählen Sie Prüfen.",
       "choices": {
         "labels": "Namen einblenden",
         "spacing": "Elemente etwas auseinanderziehen",
@@ -197,8 +197,8 @@
     },
     "readResult": {
       "title": "Ihr Ergebnis betrachten",
-      "text": "Der Bericht unten erinnert an Ihre Schritte hier. Ist das Netzwerk leichter lesbar? Größe kann die Anzahl der Verbindungen zeigen, Farbe die gefundenen Gruppen. Diese Hinweise helfen beim Erkunden, erklären aber nicht allein das Netzwerk.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "text": "Was erkennen Sie in der Zeichnung? Prüfen Sie in der Übersicht, was Größen und Farben bedeuten.",
+      "why": "Wählen Sie ein großes Element und verfolgen Sie seine Verbindungen. Enden alle bei derselben Farbe? Bei eingefärbten Gruppen zeigen Verbindungen zwischen Farben, wie die Gruppen zusammenhängen.",
       "choices": {
         "adjust": "Einen Schritt anpassen",
         "export": "Ein Bild exportieren",
@@ -218,7 +218,7 @@
     "finish": {
       "title": "Ihr erstes Ergebnis",
       "text": "Speichern Sie das Projekt über Datei → Speichern unter, um Ihr Netzwerk und seine Darstellung zu behalten. Sie können zu einem Schritt zurückkehren, ohne abgeschlossene Aktionen erneut auszuführen. Wählen Sie Wiederholen, um eine Aktion erneut auszuführen.",
-      "why": "Sie wählen jeden Schritt selbst. Zurück zeigt einen früheren Schritt, macht aber Änderungen am Netzwerk nicht rückgängig.",
+      "why": "Öffnen Sie das Bild in der geplanten Größe und prüfen Sie die kleinsten Namen. Bewahren Sie das .gephi-Projekt für spätere Änderungen auf.",
       "choices": {
         "adjust": "Anpassen",
         "start": "Ziel wechseln"
@@ -229,7 +229,7 @@
     "start": {
       "title": "Benvenuto",
       "text": "Raggiungiamo insieme un primo risultato. Da dove vuoi iniziare?",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Non hai un file? Con la terza opzione puoi provare Les Misérables senza Internet. Indietro conserva le modifiche.",
       "choices": {
         "explore": "La mia rete è già aperto in Gephi: aiutami a esplorarlo.",
         "open": "Ho una rete: aiutami ad aprirlo in Gephi.",
@@ -239,7 +239,7 @@
     "empty": {
       "title": "Nessuna rete da esplorare",
       "text": "Non c’è ancora nulla da mostrare. Apri un file o crea la tua prima rete. Il lavoro esistente viene conservato.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Se la rete è in un altro spazio di lavoro, seleziona la sua scheda. Se il totale è positivo ma non vedi nulla, controlla i filtri.",
       "choices": {
         "check": "Verifica la rete attuale",
         "open": "Apri una rete",
@@ -249,7 +249,7 @@
     "open": {
       "title": "Apri una rete",
       "text": "Scegli il file. Salva il tuo lavoro prima di aprire un progetto .gephi. Per aggiungere una rete, scegli un nuovo spazio di lavoro e leggi il rapporto di Gephi. Con una tabella CSV, verifica che ogni riga indichi quali elementi sono collegati.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Un file .gephi riapre un progetto. Un CSV di collegamenti richiede le colonne Source e Target. Controlla che l’anteprima le mostri separate.",
       "choices": {
         "choose": "Scegli un file…",
         "table": "La mia tabella non contiene ancora relazioni"
@@ -258,7 +258,7 @@
     "importCheck": {
       "title": "Verifica la rete aperta",
       "text": "Completa l’apertura del file in Gephi e leggi il rapporto: alcune righe potrebbero mancare o contenere errori. In una tabella di collegamenti, Source e Target indicano i due elementi collegati. Controlla il risultato prima di continuare.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Confronta il rapporto con il file. Se vedi una sola colonna, annulla e cambia separatore. Un nuovo spazio di lavoro tiene separate le due reti.",
       "choices": {
         "check": "Rapporto letto — verifica la rete",
         "again": "Scegli un altro file",
@@ -268,7 +268,7 @@
     "csvHelp": {
       "title": "Una piccola tabella di collegamenti",
       "text": "Ogni riga di un CSV può descrivere un collegamento. Per esempio, l’intestazione Source,Target,Type seguita da alice,bob,Undirected collega Alice e Bob senza freccia. Nell’importazione di Gephi scegli “Edges table”. Controlla anteprima e rapporto; annulla se le colonne non vengono riconosciute correttamente.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Usa sempre lo stesso ID per ogni persona. Alice → Bob e Cara → Bob danno tre persone e due collegamenti. Bob compare in due righe e conta una volta sola.",
       "choices": {
         "file": "Scegli il mio file CSV",
         "check": "Verifica i miei progressi"
@@ -277,19 +277,19 @@
     "create": {
       "title": "Crea una prima rete",
       "text": "Da cosa vuoi partire per costruire la tua rete?",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Per esplorare subito, prova l’esempio. Per imparare a inserire i dati, inizia con due persone e un collegamento.",
       "choices": {
+        "discover": "Prova con Les Misérables",
         "texts": "Testi",
         "table": "Una tabella di dati",
         "online": "Una fonte online",
-        "manual": "Qualche persona e relazione",
-        "discover": "Voglio solo scoprire Gephi"
+        "manual": "Qualche persona e relazione"
       }
     },
     "texts": {
       "title": "Crea una rete da testi",
       "text": "CoWo collega parole che compaiono insieme nei documenti TXT o PDF. Questi collegamenti non descrivono relazioni fra persone. Scarica il file GEXF ottenuto e torna qui per aprirlo. Verifica le condizioni di accesso prima di inviare i documenti.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Se un documento cita insieme Parigi e Roma, il collegamento riguarda il testo. Per sapere se c’è un volo diretto serve un’altra fonte.",
       "choices": {
         "cowo": "Apri le istruzioni di CoWo",
         "file": "Ho già un file di rete"
@@ -298,7 +298,7 @@
     "table": {
       "title": "Crea una rete da una tabella",
       "text": "La tabella indica già chi è collegato a chi? Aprila direttamente in Gephi. Altrimenti, Cooc collega parole sulla stessa riga; Sim collega elementi con caratteristiche in comune. Somigliarsi non dimostra una relazione reale. Per file grandi questi strumenti possono richiedere un account e crediti.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Leggi una riga ad alta voce. “Alice scrive a Bob” indica già un collegamento. “Ad Alice piace il jazz” può aiutarti a collegare persone con gusti musicali simili.",
       "choices": {
         "edges": "La mia tabella contiene già collegamenti",
         "gaze": "Cooc — parole sulla stessa riga",
@@ -308,7 +308,7 @@
     "online": {
       "title": "Una fonte online",
       "text": "I dati riguardano pubblicazioni, i loro autori o i loro riferimenti?",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Per un articolo puoi collegare le persone che lo hanno scritto. Per un elenco di viaggi, collega partenze e destinazioni.",
       "choices": {
         "yes": "Sì, autori o pubblicazioni",
         "no": "No"
@@ -317,7 +317,7 @@
     "bibliographic": {
       "title": "Collega autori o pubblicazioni",
       "text": "VOSviewer può creare reti dai dati sulle pubblicazioni, per esempio collegando autori che hanno scritto insieme. Scegli cosa devono rappresentare i collegamenti. Usa “Save network” in VOSviewer con il formato GML o Pajek (.net), poi apri il file in Gephi. L’accesso ai dati può essere limitato.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Due autori che scrivono insieme hanno un collegamento senza freccia. Una citazione va dall’articolo che cita a quello citato.",
       "choices": {
         "vosviewer": "Apri VOSviewer",
         "file": "Ora ho un file"
@@ -326,7 +326,7 @@
     "onlineEnd": {
       "title": "Prepara il file della rete",
       "text": "Scegli cosa vuoi rappresentare, per esempio persone, e i collegamenti fra questi elementi. Ottieni dati che hai il diritto di usare e prepara un file GEXF, GraphML o CSV di collegamenti. Questo assistente non raccoglie dati dai siti: torna qui quando il file è pronto.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Parti da un collegamento che puoi verificare. Per un viaggio in treno inserisci la stazione di partenza in Source e quella di arrivo in Target.",
       "choices": {
         "start": "Torna all’inizio",
         "file": "Ora ho un file"
@@ -335,7 +335,7 @@
     "handoff": {
       "title": "Torna con il tuo file",
       "text": "Crea e scarica la rete con questo strumento, poi torna qui per aprirla. I tuoi progressi restano sul tuo computer. Gli strumenti esterni hanno proprie condizioni di accesso e riservatezza.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Torna con il file della rete che hai scaricato. Una schermata mostra il disegno. A Gephi servono gli elementi e i collegamenti.",
       "choices": {
         "file": "Ho il mio file",
         "instructions": "Mostra di nuovo le istruzioni",
@@ -345,7 +345,7 @@
     "manual": {
       "title": "Crea una rete con Alice e Bob",
       "text": "Crea un nuovo spazio di lavoro per conservare la rete attuale. Nel Data Laboratory usa “Add node” per creare Alice e poi Bob: inserisci i nomi in Label. Gephi assegna automaticamente un identificativo. Usa poi “Add edge” per collegarli. Scegli un collegamento con freccia se il verso conta, senza freccia se la relazione vale in entrambi i sensi.",
-      "why": "Alice e Bob sono i due elementi della rete. Il collegamento rappresenta la relazione che hai scelto. Verifica aiuta a trovare ciò che manca senza crearlo al posto tuo.",
+      "why": "Inserisci in Label il nome da mostrare. Gephi distingue le persone tramite l’ID. Per un messaggio da Alice a Bob, scegli Alice come Source e Bob come Target.",
       "choices": {
         "new": "Crea un nuovo spazio di lavoro vuoto",
         "check": "Verifica i miei progressi"
@@ -353,8 +353,8 @@
     },
     "example": {
       "title": "Scopri Les Misérables",
-      "text": "Questa rete rappresenta 77 personaggi del romanzo di Victor Hugo. I suoi 254 collegamenti indicano apparizioni insieme, non necessariamente amicizie. Puoi caricarla senza Internet. Si apre in un nuovo spazio di lavoro senza sostituire la tua rete.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "text": "Quale personaggio compare con più personaggi diversi? Esplora 77 personaggi e 254 collegamenti del romanzo di Victor Hugo. Ogni collegamento indica una comparsa insieme. L’esempio si apre senza Internet in un nuovo spazio di lavoro.",
+      "why": "Conta tutti i collegamenti e mostra i nomi. Nell’esempio completo Valjean ne ha più di tutti, 36. Ogni coppia conta una volta anche se compare insieme spesso. I due potrebbero essere rivali.",
       "choices": {
         "load": "Carica l’esempio in un nuovo spazio di lavoro",
         "back": "Scegli un’altra fonte"
@@ -362,7 +362,7 @@
     },
     "understand": {
       "title": "Comprendi la tua rete",
-      "text": "Cosa rappresentano gli elementi della rete: persone, luoghi, parole? E cosa significa un collegamento fra loro? Puoi annotarlo con il pulsante qui sotto oppure passare all’esplorazione. I conteggi distinguono tutta la rete dalla parte attualmente visibile.",
+      "text": "Cosa rappresenta ogni elemento? Che cosa indica un collegamento? Annotalo qui o inizia a esplorare.",
       "why": "Lo stesso disegno può rappresentare cose molto diverse. Sapere cosa significano elementi e collegamenti aiuta a evitare interpretazioni sbagliate.",
       "choices": {
         "guided": "Esplorazione guidata consigliata",
@@ -372,7 +372,7 @@
     "menu": {
       "title": "Cosa vuoi migliorare?",
       "text": "Scegli una sola cosa da fare per iniziare. Puoi anche modificare la rete direttamente in Gephi e poi premere Verifica.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Se gli elementi si sovrappongono, prima sistemali. Per confrontare il numero di collegamenti, cambia le dimensioni. Per riconoscerli, mostra i nomi.",
       "choices": {
         "layout": "Disponi meglio gli elementi",
         "sizes": "Evidenzia i più collegati",
@@ -383,7 +383,7 @@
     },
     "layout": {
       "title": "Disponi meglio gli elementi",
-      "text": "ForceAtlas2 sposta gli elementi per aiutarti a vedere come sono collegati. Non aggiunge né elimina collegamenti. Prova una prima disposizione e guarda il risultato: potrai modificarla. Puoi chiedere di interrompere; potrebbero volerci alcuni istanti.",
+      "text": "ForceAtlas2 sposta gli elementi e conserva tutti i collegamenti. Prova e cerca gli elementi vicini tra loro. Puoi chiedere di fermarlo in qualsiasi momento.",
       "why": "La disposizione cambia soltanto le posizioni degli elementi. Due elementi vicini sullo schermo non sono necessariamente vicini nella realtà. Per una rete grande, usa il pannello Layout di Gephi.",
       "choices": {
         "run": "Prova questa disposizione",
@@ -392,8 +392,8 @@
     },
     "sizes": {
       "title": "Fai risaltare gli elementi più collegati",
-      "text": "Più collegamenti ha un elemento, più grande apparirà. Così puoi riconoscere gli elementi più collegati, non necessariamente i più importanti. Se i collegamenti hanno frecce, puoi contarli tutti, solo quelli in arrivo o solo quelli in partenza. Cambia soltanto la dimensione degli elementi visibili; nessun collegamento viene eliminato.",
-      "why": "La dimensione qui mostra il numero di collegamenti. In una rete di personaggi, per esempio, aiuta a vedere chi è collegato a molti altri. Non indica chi conta di più nella storia.",
+      "text": "Più collegamenti ha un elemento, più grande apparirà. Per i messaggi, conta quelli in entrata per confrontare i destinatari o quelli in uscita per confrontare i mittenti.",
+      "why": "Con Alice → Bob e Cara → Bob, Bob ha due collegamenti in entrata. Alice e Cara ne hanno uno a testa in uscita. Ogni collegamento visibile conta a prescindere dal peso.",
       "choices": {
         "total": "Conta tutti i collegamenti",
         "incoming": "Conta i collegamenti in arrivo",
@@ -403,7 +403,7 @@
     },
     "communities": {
       "title": "Trova gruppi",
-      "text": "Gephi cerca elementi più collegati fra loro e assegna un colore a ogni gruppo. I colori aiutano a leggere la rete, ma non dimostrano che i gruppi abbiano un significato nella realtà. Cerca i gruppi ora o riusa quelli già presenti, che potrebbero non corrispondere più alla rete.",
+      "text": "Ci sono già dei gruppi. Se la rete è cambiata, cercali di nuovo. Altrimenti puoi usare quelli esistenti per colorare gli elementi.",
       "why": "Un colore aiuta a riconoscere un gruppo, non ne indica l’importanza. Se hai modificato la rete, i gruppi precedenti potrebbero non essere più aggiornati.",
       "choices": {
         "compute": "Trova e colora i gruppi",
@@ -414,7 +414,7 @@
     "readability": {
       "title": "Leggi meglio la tua rete",
       "text": "Mostra i nomi degli elementi per riconoscerli. Puoi anche distanziarli un poco se la rete è troppo fitta. Queste scelte non eliminano elementi né collegamenti. Se serve, regola la dimensione dei nomi in Gephi.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Se i nomi si sovrappongono, prova prima a ingrandire la vista. Distanziare gli elementi cambia le posizioni. Completa i nomi in Label nel Data Laboratory e premi Verifica.",
       "choices": {
         "labels": "Mostra i nomi",
         "spacing": "Distanzia un poco gli elementi",
@@ -423,8 +423,8 @@
     },
     "readResult": {
       "title": "Guarda il risultato",
-      "text": "Il resoconto qui sotto ricorda cosa hai fatto. Guarda la rete: è più facile da leggere? La dimensione può indicare il numero di collegamenti e il colore i gruppi trovati. Sono indizi utili per esplorare, non bastano a spiegare la rete.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "text": "Che cosa vedi nel disegno? Controlla nel riepilogo cosa indicano dimensioni e colori.",
+      "why": "Scegli un elemento grande e segui i suoi collegamenti. Arrivano tutti allo stesso colore? Se hai colorato i gruppi, i collegamenti tra colori mostrano come i gruppi si uniscono.",
       "choices": {
         "adjust": "Rivedi un passo",
         "export": "Esporta un’immagine",
@@ -444,7 +444,7 @@
     "finish": {
       "title": "Il tuo primo risultato",
       "text": "Per ritrovare la rete e il suo aspetto in seguito, salva il progetto con File → Save As. Puoi tornare a un passaggio senza rifare ciò che è già completato. Per eseguire di nuovo un’azione, scegli Ripeti.",
-      "why": "Sei tu a scegliere ogni passaggio. Indietro permette di rivedere un passaggio, ma non annulla le modifiche alla rete.",
+      "why": "Apri l’immagine alle dimensioni previste e controlla i nomi più piccoli. Conserva il progetto .gephi per le modifiche future.",
       "choices": {
         "adjust": "Rivedi",
         "start": "Cambia obiettivo"
@@ -455,7 +455,7 @@
     "start": {
       "title": "欢迎",
       "text": "让我们一起得到第一个结果。你想从哪里开始？",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "还没有文件？选第三项，离线试用《悲惨世界》示例。返回上一步会保留已做的更改。",
       "choices": {
         "explore": "我的网络已经在 Gephi 中打开，请帮我探索。",
         "open": "我已有网络，请帮我在 Gephi 中打开。",
@@ -465,7 +465,7 @@
     "empty": {
       "title": "还没有可探索的网络",
       "text": "目前没有可显示的内容。请打开文件或创建第一个网络。已有工作会保留。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "如果网络在另一个工作区，请切换到相应的标签页。如果总数大于零但画面为空，请检查筛选器。",
       "choices": {
         "check": "检查当前网络",
         "open": "打开网络",
@@ -475,7 +475,7 @@
     "open": {
       "title": "打开网络",
       "text": "选择文件。打开 .gephi 项目前，请保存当前工作。添加网络时，请选择新的工作区并阅读 Gephi 的报告。使用 CSV 表格时，请确认每行都说明哪些元素相连。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": ".gephi 文件会重新打开项目。连接表的 CSV 文件需要 Source 和 Target 两列，请检查预览中它们是否分开显示。",
       "choices": {
         "choose": "选择文件…",
         "table": "我的表格还没有关系数据"
@@ -484,7 +484,7 @@
     "importCheck": {
       "title": "检查打开的网络",
       "text": "先在 Gephi 中完成文件打开步骤，再阅读报告：有些行可能缺失或包含错误。在连接表中，Source 和 Target 表示相连的两个元素。检查结果后再继续。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "对照文件检查报告。如果所有数据都挤在一列，请取消导入并更换分隔符。使用新工作区可以把两个网络分开。",
       "choices": {
         "check": "已阅读报告 — 检查网络",
         "again": "选择其他文件",
@@ -494,7 +494,7 @@
     "csvHelp": {
       "title": "一张简单的连接表",
       "text": "CSV 文件的每一行可以描述一条连接。例如，表头 Source,Target,Type 后的一行 alice,bob,Undirected 表示 Alice 和 Bob 之间没有箭头的连接。导入 Gephi 时选择连接表。检查预览和报告；如果列未被正确识别，请取消。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "同一个人要始终使用同一个 ID。Alice → Bob 和 Cara → Bob 应得到三个人、两条连接。Bob 出现在两行中，但只算一个人。",
       "choices": {
         "file": "选择我的 CSV 文件",
         "check": "检查我的进度"
@@ -503,19 +503,19 @@
     "create": {
       "title": "创建第一个网络",
       "text": "你想用什么资料来构建网络？",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "想直接探索网络，可以试用示例。想练习输入数据，可以从两个人和一条连接开始。",
       "choices": {
+        "discover": "试用《悲惨世界》示例",
         "texts": "文本",
         "table": "数据表格",
         "online": "在线来源",
-        "manual": "几个人及其关系",
-        "discover": "我只想认识 Gephi"
+        "manual": "几个人及其关系"
       }
     },
     "texts": {
       "title": "从文本创建网络",
       "text": "CoWo 会连接 TXT 或 PDF 文档中一起出现的词语。这些连接不表示人与人之间的关系。下载生成的 GEXF 文件，再回来打开。发送文档前，请查看使用条件。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "如果文中同时提到巴黎和罗马，连接反映的是文本内容。要判断两地是否有直飞航班，还需要其他资料。",
       "choices": {
         "cowo": "打开 CoWo 使用说明",
         "file": "我已经有网络文件"
@@ -524,7 +524,7 @@
     "table": {
       "title": "从表格创建网络",
       "text": "表格已经说明谁与谁相连了吗？可以直接在 Gephi 中打开。否则，Cooc 会连接同一行上的词语；Sim 会连接有共同特点的元素。相似不代表真实关系。处理大文件可能需要账号和付费额度。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "试着读一行。“Alice 给 Bob 写信”已经表示一条连接。“Alice 喜欢爵士乐”可以用来连接音乐品味相同的人。",
       "choices": {
         "edges": "我的表格已有连线",
         "gaze": "Cooc — 同一行的词语",
@@ -534,7 +534,7 @@
     "online": {
       "title": "在线资料来源",
       "text": "你的数据是否与出版物、作者或参考文献有关？",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "对于一篇论文，可以连接共同署名的作者。对于一张路线表，可以连接各条路线的起点和终点。",
       "choices": {
         "yes": "是，作者或出版物",
         "no": "不是"
@@ -543,7 +543,7 @@
     "bibliographic": {
       "title": "连接作者或出版物",
       "text": "VOSviewer 可以从出版物数据创建网络，例如连接一起写作的作者。先选择连接应该代表什么。用 VOSviewer 的“Save network”保存为 GML 或 Pajek (.net)，再在 Gephi 中打开。数据的访问权限可能有限制。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "共同撰写论文的作者之间用无箭头连接。引用则从引用文献指向被引用的文献。",
       "choices": {
         "vosviewer": "打开 VOSviewer",
         "file": "我现在已有文件"
@@ -552,7 +552,7 @@
     "onlineEnd": {
       "title": "准备网络文件",
       "text": "选择要展示的内容，例如人物，再确定他们之间的连接。获取你有权使用的数据，并准备 GEXF、GraphML 或 CSV 连接表。本助手不会从网站收集数据；文件准备好后再回来。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "先选一条可以核实的关系。例如，在铁路线路表中，把出发站填入 Source，到达站填入 Target。",
       "choices": {
         "start": "回到起点",
         "file": "我现在已有文件"
@@ -561,7 +561,7 @@
     "handoff": {
       "title": "带着文件回来",
       "text": "用这个工具创建并下载网络，再回来打开。进度保存在你的电脑上。外部工具有自己的使用条件和隐私规则。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "请带着下载的网络文件回来。截图只能显示图像，Gephi 需要其中的元素和连接数据。",
       "choices": {
         "file": "我已有文件",
         "instructions": "再次显示说明",
@@ -571,7 +571,7 @@
     "manual": {
       "title": "创建 Alice 和 Bob 的网络",
       "text": "创建新的工作区，以保留当前网络。在数据实验室中，用添加元素的按钮创建 Alice 和 Bob，并填写名字。Gephi 会自动分配标识。再用添加连接的按钮连接两人。如果方向重要，选择带箭头的连接；如果关系是双向的，选择不带箭头的连接。",
-      "why": "Alice 和 Bob 是网络中的两个元素。连接表示你选择的关系。重新检查会帮助发现缺少的内容，但不会替你创建。",
+      "why": "在 Label 中输入要显示的名字。Gephi 用 ID 区分不同的人。如果 Alice 给 Bob 发消息，Source 选 Alice，Target 选 Bob。",
       "choices": {
         "new": "创建新的空白工作区",
         "check": "检查我的进度"
@@ -579,8 +579,8 @@
     },
     "example": {
       "title": "认识《悲惨世界》",
-      "text": "这个网络展示了维克多·雨果小说中的 77 个人物。254 条连接记录了共同出现，不一定表示友谊。无需联网即可加载示例。它会在新的工作区打开，不会替换你的网络。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "text": "哪个人物与最多的其他人物一同出现？雨果的小说中有 77 个人物出现在这个网络里，254 条连接分别表示两个人物共同出现。示例可离线打开，使用新工作区。",
+      "why": "计算所有连接，再显示名字。在完整示例中，Valjean 的连接最多，有 36 条。两个人物无论共同出现多少次，都只算一条连接。他们也可能是对手。",
       "choices": {
         "load": "在新工作区中加载示例",
         "back": "选择其他来源"
@@ -588,7 +588,7 @@
     },
     "understand": {
       "title": "理解你的网络",
-      "text": "网络中的元素表示什么：人物、地点还是词语？两个元素之间的连接意味着什么？可以用下方按钮记下来，也可以直接开始探索。显示的数量会区分整个网络和当前可见的部分。",
+      "text": "每个元素代表什么？连接又意味着什么？你可以在这里写下来，也可以直接开始探索。",
       "why": "同一种图画可能表示完全不同的内容。理解元素和连接的含义，可以避免误解。",
       "choices": {
         "guided": "推荐的引导探索",
@@ -598,7 +598,7 @@
     "menu": {
       "title": "你想改善什么？",
       "text": "先选择一件事。你也可以直接在 Gephi 中修改网络，再点击重新检查。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "如果元素重叠，先调整位置。想比较连接数量，可以改变大小。想认出各个元素，可以显示名字。",
       "choices": {
         "layout": "排列元素",
         "sizes": "突出连接更多的元素",
@@ -609,7 +609,7 @@
     },
     "layout": {
       "title": "让元素排列得更清楚",
-      "text": "ForceAtlas2 会移动元素，帮助你看清它们如何相连。它不会添加或删除连接。先试一次排列，再查看结果；之后可以调整。你可以请求停止，但可能需要等待片刻。",
+      "text": "ForceAtlas2 会移动元素并保留所有连接。试试看，哪些元素聚在一起？你可以随时请求停止。",
       "why": "排列只会改变元素的位置。屏幕上相近的两个元素，在现实中不一定关系密切。对于大型网络，请使用 Gephi 的布局面板。",
       "choices": {
         "run": "试试这种排列",
@@ -618,8 +618,8 @@
     },
     "sizes": {
       "title": "突出连接更多的元素",
-      "text": "元素的连接越多，显示得越大。这能帮助找出连接最多的元素，但它们不一定最重要。如果连接带有箭头，可以计算所有连接、只计算指向它的连接，或只计算从它出发的连接。只有可见元素的大小会改变；不会删除连接。",
-      "why": "这里的大小表示连接数量。例如，在人物网络中，可以看出谁与更多人物相连，但不能说明谁在故事中最重要。",
+      "text": "连接越多，元素就越大。例如，要比较谁收到的消息多，就计算传入连接。要比较谁发出的消息多，就计算传出连接。只有可见元素的大小会改变。",
+      "why": "在 Alice → Bob 和 Cara → Bob 中，Bob 有两条传入连接。Alice 和 Cara 各有一条传出连接。每条可见连接都计入，权重不影响计数。",
       "choices": {
         "total": "计算所有连接",
         "incoming": "计算指向元素的连接",
@@ -629,7 +629,7 @@
     },
     "communities": {
       "title": "寻找群组",
-      "text": "Gephi 会寻找彼此连接更多的元素，并给每个群组一种颜色。颜色有助于阅读网络，但不能证明这些群组在现实中有某种意义。可以现在寻找群组，也可以使用已有群组；已有群组可能不再符合当前网络。",
+      "text": "网络已有群组。如果网络发生了变化，可以重新寻找群组。也可以使用已有群组给元素上色。",
       "why": "颜色用来识别群组，不代表重要程度。如果网络已修改，之前的群组可能已经过时。",
       "choices": {
         "compute": "寻找群组并着色",
@@ -640,7 +640,7 @@
     "readability": {
       "title": "让网络更容易阅读",
       "text": "显示元素的名字，以便认出它们。如果网络过于拥挤，还可以稍微拉开元素。这些操作不会删除元素或连接。如有需要，可在 Gephi 中调整名字的大小。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "名字重叠时先放大画面。拉开间距会改变元素的位置。缺少名字时，在数据实验室填写 Label，再点击重新检查。",
       "choices": {
         "labels": "显示名字",
         "spacing": "稍微拉开元素",
@@ -649,8 +649,8 @@
     },
     "readResult": {
       "title": "查看结果",
-      "text": "下方记录回顾了你在这里完成的操作。看看网络：是否更容易阅读？大小可以表示连接数量，颜色可以表示找到的群组。这些线索有助于探索，但不足以解释网络。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "text": "从图中可以看出什么？查看操作记录，确认大小和颜色各代表什么。",
+      "why": "选一个较大的元素，沿着它的连接观察。另一端的颜色都相同吗？如果已给群组上色，跨颜色的连接能帮助你看出群组之间的关系。",
       "choices": {
         "adjust": "调整一个步骤",
         "export": "导出图片",
@@ -670,7 +670,7 @@
     "finish": {
       "title": "你的第一个结果",
       "text": "通过文件 → 另存为保存项目，以便之后找回网络及其外观。返回某一步不会重新执行已完成的操作。要再次执行，请选择重复。",
-      "why": "每一步都由你选择。返回可以查看之前的步骤，但不会撤销网络的修改。",
+      "why": "按准备使用的尺寸打开保存的图片，检查最小的名字能否读清。保留 .gephi 项目，以便日后修改。",
       "choices": {
         "adjust": "调整",
         "start": "更换目标"

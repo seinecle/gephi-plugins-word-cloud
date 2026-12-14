@@ -1,6 +1,6 @@
-# Beginner wording — local 0.2.1
+# Beginner wording — 0.2.1 history
 
-The wording pass applies to **all five native locales** (FR/EN/simplified Chinese/IT/DE), all **23 workflow cards**, their Why explanations and choices, and the panel's summaries, result messages and errors. It is a revision of the unreleased 0.2.1 build, not a new production deployment.
+The wording pass applies to **all five native locales** (FR/EN/simplified Chinese/IT/DE), all **23 workflow cards**, their Why explanations and choices, and the panel's summaries, result messages and errors. This records the September wording pass. See [the December review](review.md) for subsequent changes.
 
 ## Vocabulary and explanations
 
@@ -13,7 +13,7 @@ The wording pass applies to **all five native locales** (FR/EN/simplified Chines
 
 Exact native control captions, such as “Add node”, “Edges table” or “Ajouter un nœud”, stay quoted where necessary to locate Gephi's own controls. The plugin does not rename the host controls or technical action IDs.
 
-The French size explanation starts:
+The French size explanation originally began with
 
 > Plus un élément a de liens, plus il apparaîtra grand. Cela permet de repérer les éléments les plus reliés, pas forcément les plus importants.
 
@@ -39,5 +39,3 @@ Displayed counts now say, for example, “Affichés : 3 éléments et 2 liens”
 - The English native 84-assertion regression uses the updated plain button captions and only the diagnostic fake router on port 19065. No real provider call is needed.
 
 Evidence is local under `target/qa/wording/`, `target/qa/i18n/` and `target/qa/desktop-report.txt`; QA files and edit-time snapshots/scripts are excluded from distributable artifacts. Translation authoring remains in the existing UTF-8 JSON sources; `scripts/generate-localizations.py --check` enforces matching generated native bundles.
-
-**Public production remains 0.2.0.** The new local 0.2.1 NBM/server must be deployed together for five-language free-text routing. No deployment, service restart, paid dispatch or ledger reset is part of this wording pass.

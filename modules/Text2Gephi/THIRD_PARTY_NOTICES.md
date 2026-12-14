@@ -13,10 +13,10 @@ Adapted code is identified in source comments where the lineage is direct. Gephi
 
 ## Gson
 
-- **Gson 2.13.2**, Copyright 2008 Google Inc.
+- **Gson 2.15.0**, Copyright 2008 Google Inc.
 - License: Apache License 2.0, https://github.com/google/gson/blob/main/LICENSE
 
-Gson and its Error Prone annotations companion are bundled in the NBM class path. Gephi and NetBeans modules are runtime dependencies supplied by the host installation and retain their respective licenses.
+Gson and [Error Prone annotations 2.50.0](https://github.com/google/error-prone/blob/master/COPYING) (Google Inc., Apache-2.0) are bundled in the NBM class path. Gephi and NetBeans modules are runtime dependencies supplied by the host installation and retain their respective licenses.
 
 ## Gephi Tutorials knowledge source
 

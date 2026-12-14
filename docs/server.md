@@ -6,9 +6,14 @@ Java 17 runtime; independently built shaded JAR. No Spring, separate database, u
 
 ```sh
 mvn -B -ntp -f server/pom.xml clean verify
-java -Drouting.config=server/config.example.properties -jar server/target/routing-server-0.2.0.jar
-curl --fail http://127.0.0.1:9065/health
+testdir=$(mktemp -d)
+printf 'port=19065\nruntime.directory=%s/runtime\n' "$testdir" > "$testdir/fake.properties"
+java -Drouting.config="$testdir/fake.properties" -jar server/target/routing-server-0.2.1.jar --fake
+# In another terminal. Use Ctrl+C in the first terminal when finished.
+curl --fail http://127.0.0.1:19065/health
 ```
+
+Do not run the desktop regression at the same time. It uses the same diagnostic port. The production process owns 9065.
 
 Default health exposes only `status: ok` (not account/budget details). The distributable defaults return CONFIGURATION_ERROR without paid dispatch. The explicitly accepted operator-local tariff policy can enable real requests. For development only, add `--fake`; the synthetic ledger reserves 0.20 USD-equivalent units/request to exercise exhaustion quickly, but no actual provider is called. Use a separate runtime directory for diagnostics, **never delete or reuse a paid ledger**.
 
@@ -31,7 +36,7 @@ The [systemd unit](../server/deploy/gephi-firststeps-routing.service), [producti
 Production endpoints:
 - `POST https://nocodefunctions.com/v1/intent` — anonymous bounded intent routing, not an arbitrary model proxy.
 - `GET https://nocodefunctions.com/gephiassistant/health` — only `{"status":"ok"}`.
-- `https://nocodefunctions.com/gephiassistant/` — NBM, curated package and SHA256 download links.
+- `https://nocodefunctions.com/gephiassistant/` — historical 0.2.0 NBM, curated package and SHA256 download links. The current assistant is distributed from [Nocode Functions](https://nocodefunctions.com/gephi-plugins/) via the [separate release workflow](release.md).
 
 The dedicated `gephi-firststeps` account has no login shell. PID1 loads the original credential through **LoadCredential** into a service-only readonly credential directory; the original private file remains unchanged, mode0600, without broadening home/secret access. `ProtectHome=yes` hides home directories inside the service. The **original** `/home/waouh/gephiassistant/private/runtime/routing` directory is bind-mounted privately into the unit at `/var/lib/gephi-firststeps-routing`; this is an alias of the same ledger/lock/fingerprint files, NOT a second/copied accounting directory. Accounting files are now owned by the dedicated service account with modes0700/0600. The mandatory bind mount and ExecStartPre mountpoint check prevent a service startup against an unbound fresh runtime.
 

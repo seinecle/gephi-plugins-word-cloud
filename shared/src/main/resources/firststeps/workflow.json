@@ -8,12 +8,12 @@
         "en": {
           "title": "Welcome",
           "text": "Let’s work towards your first result together. Where would you like to start?",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "No file yet? Choose the third option to try Les Misérables offline. Back returns to a step and leaves your changes in place."
         },
         "fr": {
           "title": "Bienvenue",
           "text": "Avançons ensemble vers un premier résultat. Où en êtes-vous ?",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Pas de fichier ? Le troisième choix permet d’essayer Les Misérables hors ligne. Retour garde les changements déjà faits."
         }
       },
       "choices": [
@@ -64,12 +64,12 @@
         "en": {
           "title": "No network to explore yet",
           "text": "There is nothing to show yet. Open a file or create your first network. Your existing work is kept.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "If another workspace contains your network, select its tab. If you see a positive total but nothing on screen, check the filters."
         },
         "fr": {
           "title": "Pas encore de réseau à explorer",
           "text": "Il n’y a rien à afficher pour le moment. Ouvrez un fichier ou créez votre premier réseau. Votre travail existant est conservé.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Si votre réseau se trouve dans un autre espace de travail, sélectionnez son onglet. Si le total est positif mais que rien ne s’affiche, vérifiez les filtres."
         }
       },
       "choices": [
@@ -120,12 +120,12 @@
         "en": {
           "title": "Open a network",
           "text": "Choose your file. Save your work before opening a .gephi project. When adding a network, choose a new workspace and read Gephi’s report. With a CSV table, check that each row says which elements are linked.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "A .gephi file reopens a project. A CSV of links needs two columns called Source and Target. Check that the preview separates them."
         },
         "fr": {
           "title": "Ouvrir un réseau",
           "text": "Choisissez votre fichier. Enregistrez votre travail avant d’ouvrir un projet .gephi. Pour ajouter un réseau, choisissez un nouvel espace de travail et lisez le rapport de Gephi. Avec un tableau CSV, vérifiez que chaque ligne indique quels éléments sont reliés.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Un fichier .gephi rouvre un projet. Pour des liens en CSV, il faut deux colonnes, Source et Target. Vérifiez que l’aperçu les sépare."
         }
       },
       "choices": [
@@ -166,12 +166,12 @@
         "en": {
           "title": "Check the opened network",
           "text": "Finish opening the file in Gephi, then read the report: some rows may be missing or contain errors. In a table of links, Source and Target identify the two linked elements. Check the result before continuing.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Compare the report with your file. If all the data appears in a single column, cancel and change the separator. A new workspace keeps the previous network separate."
         },
         "fr": {
           "title": "Vérifier le réseau ouvert",
           "text": "Terminez les étapes d’ouverture du fichier dans Gephi, puis lisez le rapport : certaines lignes peuvent manquer ou contenir des erreurs. Avec un tableau de liens, les colonnes Source et Target indiquent les deux éléments reliés. Vérifiez le résultat avant de continuer.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Comparez le rapport au fichier. Si tout apparaît dans une seule colonne, annulez et changez de séparateur. Un nouvel espace de travail garde les deux réseaux séparés."
         }
       },
       "choices": [
@@ -222,12 +222,12 @@
         "en": {
           "title": "A small table of links",
           "text": "Each row in a CSV file can describe a link. For example, the header Source,Target,Type followed by alice,bob,Undirected links Alice and Bob without an arrow. Choose “Edges table” when importing into Gephi. Check the preview and report; cancel if the columns are not recognized correctly.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Use the same ID each time a person appears. For Alice → Bob and Cara → Bob, expect three people and two links. Bob appears in two rows but is counted once."
         },
         "fr": {
           "title": "Un petit tableau de liens",
           "text": "Dans un fichier CSV, chaque ligne peut décrire un lien. Exemple : l’en-tête Source,Target,Type, puis la ligne alice,bob,Undirected relie Alice à Bob sans flèche. Choisissez « Table des liens » dans l’import de Gephi. Vérifiez l’aperçu et le rapport ; annulez si les colonnes ne sont pas correctement reconnues.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Gardez le même identifiant pour chaque personne. Avec Alice → Bob et Cara → Bob, vous obtenez trois personnes et deux liens. Bob apparaît sur deux lignes et compte une seule fois."
         }
       },
       "choices": [
@@ -268,15 +268,25 @@
         "en": {
           "title": "Create a first network",
           "text": "What would you like to build your network from?",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Try the example to explore straight away. To learn how to enter your own data, start with two people and a link."
         },
         "fr": {
           "title": "Créer un premier réseau",
           "text": "À partir de quoi souhaitez-vous construire votre réseau ?",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Pour explorer tout de suite, essayez l’exemple. Pour apprendre à saisir vos données, commencez avec deux personnes et un lien."
         }
       },
       "choices": [
+        {
+          "id": "discover",
+          "label": {
+            "en": "Try Les Misérables",
+            "fr": "Essayer avec Les Misérables"
+          },
+          "intent": "I just want to discover Gephi",
+          "target": "example",
+          "action": null
+        },
         {
           "id": "texts",
           "label": {
@@ -316,16 +326,6 @@
           "intent": "A few people and relationships",
           "target": "manual",
           "action": null
-        },
-        {
-          "id": "discover",
-          "label": {
-            "en": "I just want to discover Gephi",
-            "fr": "Je veux simplement découvrir Gephi"
-          },
-          "intent": "I just want to discover Gephi",
-          "target": "example",
-          "action": null
         }
       ],
       "prerequisite": "none",
@@ -344,12 +344,12 @@
         "en": {
           "title": "Create a network from texts",
           "text": "CoWo links words that appear together in TXT or PDF documents. These links do not describe relationships between people. Download the resulting GEXF file, then come back to open it here. Check the access conditions before sending your documents.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "If a document mentions Paris and Rome together, the link tells you about the text. A direct flight between the cities would need a different source."
         },
         "fr": {
           "title": "Créer un réseau à partir de textes",
           "text": "CoWo relie les mots qui apparaissent ensemble dans vos textes TXT ou PDF. Ces liens ne décrivent pas des relations entre personnes. Téléchargez le fichier GEXF obtenu, puis revenez l’ouvrir ici. Vérifiez les conditions d’accès avant d’envoyer vos documents.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Si un document cite Paris et Rome ensemble, le lien renseigne sur le texte. Pour établir qu’il existe un vol direct, il faudrait une autre source."
         }
       },
       "choices": [
@@ -390,12 +390,12 @@
         "en": {
           "title": "Create a network from a table",
           "text": "Does your table already say who is linked to whom? Open it directly in Gephi. Otherwise, Cooc links words on the same row; Sim links elements with things in common. Similarity does not prove a real relationship. These tools may require an account and credits for large files.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Read one row aloud. “Alice wrote to Bob” already gives a link. “Alice likes jazz” can help you connect people who share a taste in music."
         },
         "fr": {
           "title": "Créer un réseau à partir d’un tableau",
           "text": "Votre tableau indique déjà qui est relié à qui ? Ouvrez-le directement dans Gephi. Sinon, Cooc relie les mots présents sur une même ligne ; Sim relie les éléments qui ont des caractéristiques en commun. Se ressembler ne prouve pas une relation réelle. Ces outils peuvent demander un compte et des crédits pour les grands fichiers.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Lisez une ligne à voix haute. « Alice écrit à Bob » donne déjà un lien. « Alice aime le jazz » peut servir à relier des personnes qui partagent des goûts musicaux."
         }
       },
       "choices": [
@@ -446,12 +446,12 @@
         "en": {
           "title": "An online source",
           "text": "Is your data about publications, their authors or their references?",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "For a paper, you could connect the people who wrote it. For a list of routes, connect the places at each end."
         },
         "fr": {
           "title": "Une source en ligne",
           "text": "Vos données concernent-elles des publications, leurs auteurs ou leurs références ?",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Pour un article, vous pouvez relier les personnes qui l’ont écrit. Pour des trajets, reliez les lieux de départ et d’arrivée."
         }
       },
       "choices": [
@@ -492,12 +492,12 @@
         "en": {
           "title": "Link authors or publications",
           "text": "VOSviewer can create networks from publication data, for example linking authors who wrote together. Choose what your links should mean. Use “Save network” in VOSviewer with GML or Pajek (.net), then open that file in Gephi. Access to the data may be limited.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Authors who write together share a link without an arrow. A citation goes from the paper that cites to the paper it cites."
         },
         "fr": {
           "title": "Relier des auteurs ou des publications",
           "text": "VOSviewer peut créer un réseau à partir de données sur les publications : par exemple, relier les auteurs qui ont écrit ensemble. Choisissez ce que vos liens doivent représenter. Dans VOSviewer, utilisez « Save network » au format GML ou Pajek (.net), puis ouvrez ce fichier dans Gephi. L’accès aux données peut être limité.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Deux personnes qui écrivent ensemble ont un lien sans flèche. Une citation va de l’article qui cite vers l’article cité."
         }
       },
       "choices": [
@@ -538,12 +538,12 @@
         "en": {
           "title": "Prepare your network file",
           "text": "Choose what you want to show, such as people, then the links between them. Obtain data you have the right to use and prepare a GEXF, GraphML or CSV links file. This assistant does not collect website data: return here when your file is ready.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Start with one relationship you can check. For train routes, put the departure station in Source and the arrival station in Target."
         },
         "fr": {
           "title": "Préparer votre fichier réseau",
           "text": "Choisissez ce que vous voulez représenter, par exemple des personnes, puis les liens entre ces éléments. Obtenez des données que vous avez le droit d’utiliser et préparez un fichier GEXF, GraphML ou un tableau CSV de liens. Cet assistant ne collecte pas les données des sites : revenez ici quand votre fichier est prêt.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Commencez par un lien vérifiable. Pour un trajet en train, placez la gare de départ dans Source et la gare d’arrivée dans Target."
         }
       },
       "choices": [
@@ -584,12 +584,12 @@
         "en": {
           "title": "Return with your file",
           "text": "Create and download your network with this tool, then come back to open it here. Your progress is kept on your computer. External tools have their own access and privacy conditions.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Return with the network file you downloaded. A screenshot shows the picture, but Gephi needs the underlying elements and links."
         },
         "fr": {
           "title": "Revenir avec votre fichier",
           "text": "Créez et téléchargez votre réseau avec cet outil, puis revenez ici pour l’ouvrir. Votre progression est conservée sur votre ordinateur. Les outils externes ont leurs propres conditions d’accès et de confidentialité.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Revenez avec le fichier du réseau téléchargé. Une capture d’écran garde le dessin. Gephi a besoin des éléments et des liens."
         }
       },
       "choices": [
@@ -640,12 +640,12 @@
         "en": {
           "title": "Create a network with Alice and Bob",
           "text": "Create a new workspace to keep your current network safe. In Data Laboratory, use “Add node” to create Alice, then Bob: enter their names in Label. Gephi assigns each an identifier automatically. Then use “Add edge” to link them. Choose a link with an arrow if direction matters, or without one if the relationship goes both ways.",
-          "why": "Alice and Bob are the two elements of your network. The link represents the relationship you chose. Recheck helps find what is missing without creating it for you."
+          "why": "Use Label for the name you want to see. Gephi uses the ID to tell people apart. For a message from Alice to Bob, choose Alice as Source and Bob as Target."
         },
         "fr": {
           "title": "Créer un réseau avec Alice et Bob",
           "text": "Créez un nouvel espace de travail pour préserver votre réseau actuel. Dans le Laboratoire de données, utilisez « Ajouter un nœud » pour créer Alice, puis Bob : entrez leur nom dans Label. Gephi leur attribue un identifiant automatiquement. Ensuite, utilisez « Ajouter un lien » pour les relier. Choisissez un lien avec une flèche si le sens compte, ou sans flèche si la relation va dans les deux sens.",
-          "why": "Alice et Bob sont les deux éléments de votre réseau. Le lien indique la relation que vous avez choisie. Vérifier vous aide à repérer ce qui manque, sans le créer à votre place."
+          "why": "Dans Label, saisissez le nom à afficher. L’identifiant permet à Gephi de distinguer les personnes. Pour un message d’Alice à Bob, choisissez Alice comme Source et Bob comme Target."
         }
       },
       "choices": [
@@ -685,13 +685,13 @@
       "content": {
         "en": {
           "title": "Meet Les Misérables",
-          "text": "This network shows 77 characters from Victor Hugo’s novel. Its 254 links record appearances together, not necessarily friendships. You can load this example without Internet. It opens in a new workspace without replacing your network.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "text": "Which character appears with the most others? Explore 77 characters and 254 links from Victor Hugo’s novel. Each link means two characters appear together. The example opens offline in a new workspace.",
+          "why": "Count all links, then show names. In the complete example Valjean has 36 links, the most of any character. A pair counts once even if they appear together many times. They may be rivals."
         },
         "fr": {
           "title": "Découvrir Les Misérables",
-          "text": "Ce réseau représente 77 personnages du roman de Victor Hugo. Ses 254 liens indiquent des apparitions ensemble, pas nécessairement des amitiés. Vous pouvez charger cet exemple sans Internet. Il s’ouvre dans un nouvel espace de travail, sans remplacer votre réseau.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "text": "Quel personnage apparaît avec le plus de personnages différents ? Explorez les 77 personnages et 254 liens du roman de Victor Hugo. Un lien indique une apparition commune. L’exemple s’ouvre hors ligne dans un nouvel espace de travail.",
+          "why": "Comptez tous les liens, puis affichez les noms. Dans l’exemple complet, Valjean arrive en tête avec 36 liens. Chaque paire compte une fois, même si les personnages apparaissent souvent ensemble. Ils peuvent être rivaux."
         }
       },
       "choices": [
@@ -731,12 +731,12 @@
       "content": {
         "en": {
           "title": "Understand your network",
-          "text": "What do the elements in your network represent: people, places, words? What does a link between them mean? You can write this down using the button below, or go straight to exploring. The counts distinguish the whole network from the part currently visible.",
+          "text": "What does each element stand for? What does a link mean? Write it down here or start exploring.",
           "why": "The same drawing can represent very different things. Knowing what the elements and links mean helps avoid mistaken interpretations."
         },
         "fr": {
           "title": "Comprendre votre réseau",
-          "text": "Que représentent les éléments de votre réseau : des personnes, des lieux, des mots ? Et que signifie un lien entre eux ? Vous pouvez le noter avec le bouton ci-dessous, ou passer directement à l’exploration. Les nombres affichés distinguent tout le réseau de la partie actuellement visible.",
+          "text": "Que représente chaque élément ? Que signifie un lien ? Notez-le ici ou passez directement à l’exploration.",
           "why": "Un même dessin peut représenter des choses très différentes. Savoir ce que signifient les éléments et les liens aide à éviter les mauvaises interprétations."
         }
       },
@@ -778,12 +778,12 @@
         "en": {
           "title": "What would you like to improve?",
           "text": "Choose one thing to do first. You can also change the network directly in Gephi, then click Recheck.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "If everything overlaps, arrange the elements first. To compare how many links they have, change their size. To identify them, show their names."
         },
         "fr": {
           "title": "Que souhaitez-vous améliorer ?",
           "text": "Choisissez une seule chose à faire pour commencer. Vous pouvez aussi modifier le réseau directement dans Gephi, puis cliquer sur Vérifier.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Si tout se superpose, disposez d’abord les éléments. Pour comparer le nombre de liens, modifiez les tailles. Pour identifier les éléments, affichez les noms."
         }
       },
       "choices": [
@@ -853,12 +853,12 @@
       "content": {
         "en": {
           "title": "Arrange the elements more clearly",
-          "text": "ForceAtlas2 moves the elements to help you see how they are linked. It does not add or remove links. Try a first arrangement and look at the result: you can adjust it later. You can request a stop; it may take a few moments.",
+          "text": "ForceAtlas2 moves the elements and keeps all the links. Try it, then look for clusters. You can stop it at any time.",
           "why": "This arrangement changes only element positions. Two elements close on screen are not necessarily close in real life. For a large network, use Gephi’s Layout panel."
         },
         "fr": {
           "title": "Mieux disposer les éléments",
-          "text": "ForceAtlas2 déplace les éléments pour aider à voir comment ils sont reliés. Cela ne crée ni ne supprime de liens. Lancez un premier placement, puis regardez le résultat : vous pourrez l’ajuster. Vous pouvez demander l’arrêt ; il peut prendre quelques instants.",
+          "text": "ForceAtlas2 déplace les éléments en gardant tous les liens. Essayez, puis repérez les regroupements. Vous pouvez demander l’arrêt à tout moment.",
           "why": "Ce placement change seulement la position des éléments. Deux éléments proches sur l’écran ne sont pas forcément proches dans la réalité. Pour un grand réseau, utilisez le panneau Spatialisation de Gephi."
         }
       },
@@ -899,13 +899,13 @@
       "content": {
         "en": {
           "title": "Highlight the most linked elements",
-          "text": "The more links an element has, the larger it will appear. This helps you spot the most linked elements, not necessarily the most important ones. If your links have arrows, you can count all links, just those coming in or those going out. Only the size of visible elements changes; no links are removed.",
-          "why": "Size here shows the number of links. In a network of characters, for example, it helps you see who is linked to many others. It does not tell you who matters most in the story."
+          "text": "Larger elements have more links. For messages, count incoming links to compare recipients or outgoing links to compare senders. Only visible elements change size.",
+          "why": "For Alice → Bob and Cara → Bob, Bob has two incoming links. Alice and Cara each have one outgoing link. Each visible link counts regardless of its weight."
         },
         "fr": {
           "title": "Faire ressortir les éléments les plus reliés",
-          "text": "Plus un élément a de liens, plus il apparaîtra grand. Cela permet de repérer les éléments les plus reliés, pas forcément les plus importants. Si vos liens ont des flèches, vous pouvez compter tous les liens, seulement ceux qui arrivent ou ceux qui partent. Seule la taille des éléments visibles change ; aucun lien n’est supprimé.",
-          "why": "La taille sert ici à montrer le nombre de liens. Par exemple, dans un réseau de personnages, elle permet de voir lesquels sont reliés à beaucoup d’autres. Elle ne dit pas lesquels comptent le plus dans l’histoire."
+          "text": "Plus un élément a de liens, plus il apparaîtra grand. Pour des messages, comptez les liens qui arrivent chez les destinataires ou ceux qui partent des expéditeurs. Seule la taille change, aucun lien n’est supprimé.",
+          "why": "Avec Alice → Bob et Cara → Bob, deux liens arrivent chez Bob. Un lien part d’Alice et un autre de Cara. Chaque lien visible compte, quel que soit son poids."
         }
       },
       "choices": [
@@ -965,12 +965,12 @@
       "content": {
         "en": {
           "title": "Find groups",
-          "text": "Gephi looks for elements that are more linked to one another and gives each group a color. Colors help you read the network; they do not prove that the groups mean something in real life. Find groups now or reuse the ones already present, which may no longer match your network.",
+          "text": "You already have groups. If the network has changed, find them again. Otherwise you can use the existing groups to color the elements.",
           "why": "A color helps recognize a group, not rank its importance. If you changed the network since the last search, existing groups may be out of date."
         },
         "fr": {
           "title": "Repérer des groupes",
-          "text": "Gephi cherche des éléments qui sont davantage reliés entre eux et leur donne une couleur par groupe. Ces couleurs aident à lire le réseau : elles ne prouvent pas que les groupes ont un sens dans la réalité. Vous pouvez chercher les groupes maintenant ou réutiliser ceux déjà présents, qui peuvent ne plus correspondre à votre réseau.",
+          "text": "Des groupes existent déjà. Si le réseau a changé, relancez la recherche. Sinon, vous pouvez les réutiliser pour colorer les éléments.",
           "why": "Une couleur sert à reconnaître un groupe, pas à lui donner une importance. Si vous avez changé le réseau depuis la dernière recherche, les groupes déjà présents peuvent être dépassés."
         }
       },
@@ -1022,12 +1022,12 @@
         "en": {
           "title": "Make your network easier to read",
           "text": "Show the elements’ names to recognize them. You can also spread them a little if the network is too crowded. These choices remove no elements or links. Adjust name size in Gephi if needed.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "If names overlap, zoom in first. Spreading the elements changes their positions. To fill in missing names, edit Label in Data Laboratory and click Recheck."
         },
         "fr": {
           "title": "Mieux lire votre réseau",
           "text": "Affichez les noms des éléments pour les reconnaître. Vous pouvez aussi les écarter légèrement si le réseau est trop serré. Ces choix ne suppriment aucun élément ni aucun lien. Ajustez la taille des noms dans Gephi si nécessaire.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Si les noms se chevauchent, commencez par zoomer. Espacer les éléments modifie leur position. Pour compléter les noms, renseignez Label dans le Laboratoire de données et cliquez sur Vérifier."
         }
       },
       "choices": [
@@ -1077,13 +1077,13 @@
       "content": {
         "en": {
           "title": "Look at your result",
-          "text": "The record below recalls what you did here. Look at the network: is it easier to read? Size can show the number of links, and color the groups found. These clues help you explore; they are not enough to explain the network.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "text": "What can you tell from the drawing? Use your record to check what the sizes and colors mean.",
+          "why": "Pick a large element and trace its links. Do they all end in the same color? If you used groups, a link between colors can help you see how the groups connect."
         },
         "fr": {
           "title": "Regarder votre résultat",
-          "text": "Le bilan ci-dessous rappelle ce que vous avez fait ici. Regardez le réseau : est-il plus facile à lire ? La taille peut montrer le nombre de liens, et la couleur les groupes repérés. Ces indices aident à explorer ; ils ne suffisent pas à expliquer le réseau.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "text": "Que voyez-vous sur le dessin ? Consultez le bilan pour vérifier ce que signifient les tailles et les couleurs.",
+          "why": "Choisissez un grand élément et suivez ses liens. Arrivent-ils tous à la même couleur ? Si vous avez coloré les groupes, les liens entre couleurs montrent comment les groupes sont reliés."
         }
       },
       "choices": [
@@ -1190,12 +1190,12 @@
         "en": {
           "title": "Your first result",
           "text": "To keep your network and its appearance for later, save the project with File → Save As. You can return to a step without rerunning what is already done. To do an action again, choose Repeat.",
-          "why": "You choose each step. Back lets you revisit a step but does not undo changes to the network."
+          "why": "Open the saved image and check the smallest names at the size you plan to use. Keep the .gephi project if you want to change anything later."
         },
         "fr": {
           "title": "Votre premier résultat",
           "text": "Pour retrouver votre réseau et sa présentation plus tard, enregistrez le projet avec Fichier → Enregistrer sous. Vous pouvez revenir à une étape sans relancer ce qui est déjà fait. Pour refaire une action, choisissez Répéter.",
-          "why": "Vous choisissez chaque étape. Retour permet de revoir une étape, mais n’annule pas les modifications du réseau."
+          "why": "Ouvrez l’image à la taille prévue et vérifiez que les plus petits noms sont lisibles. Gardez le projet .gephi pour pouvoir le modifier."
         }
       },
       "choices": [

@@ -1,4 +1,6 @@
-# Verification — 2026-09-28
+# Historical verification — 2026-09-28
+
+For the December 0.2.1 feature review and test evidence see [review.md](review.md).
 
 ## Delivered scope
 

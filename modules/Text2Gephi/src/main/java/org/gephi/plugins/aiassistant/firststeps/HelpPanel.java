@@ -13,6 +13,10 @@ final class HelpPanel extends JPanel {
     private final JButton close = new JButton(I18n.text("ui.help.return"));
 
     HelpPanel(Workflow.Step step, String locale, List<String> options, String summary) {
+        this(step, locale, options, summary, step.copy(locale).text());
+    }
+
+    HelpPanel(Workflow.Step step, String locale, List<String> options, String summary, String currentInstructions) {
         super(new BorderLayout());setBackground(style.surface);
         setBorder(BorderFactory.createEmptyBorder(20,20,16,20));
         JTextArea title = text(step.copy(locale).title(),20,true,style.ink);
@@ -23,7 +27,7 @@ final class HelpPanel extends JPanel {
         content.add(text(I18n.text("ui.help.options"),16,true,style.ink));gap(content,8);
         content.add(text(options.isEmpty()?I18n.text("ui.help.noOptions"):"•  "+String.join("\n\n•  ",options),14,false,style.ink));gap(content,22);
         JPanel instructions = new JPanel();column(instructions);
-        instructions.add(text(step.copy(locale).text(),14,false,style.ink));
+        instructions.add(text(currentInstructions,14,false,style.ink));
         disclosure("ui.help.instructions",instructions);gap(content,6);
         JPanel network = new JPanel();column(network);
         network.add(text(summary,13,false,style.muted));

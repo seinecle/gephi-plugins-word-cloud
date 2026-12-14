@@ -11,6 +11,9 @@ import java.util.prefs.Preferences;
 import javax.swing.*;
 import javax.imageio.ImageIO;
 import org.gephi.firststeps.*;
+import org.gephi.graph.api.GraphModel;
+import org.gephi.graph.api.Node;
+import org.gephi.project.api.ProjectController;
 import org.gephi.plugins.aiassistant.firststeps.*;
 import org.openide.util.NbBundle;
 import org.openide.modules.ModuleInfo;
@@ -89,6 +92,19 @@ public final class LanguageScenario {
         for(int i=0;i<80&&(boolean)edt(()->field(mounted,"busy"));i++)Thread.sleep(100);
         ok(lang.equals(edt(()->field(mounted,"locale"))),"mounted plugin follows host locale");
         Preferences prefs=Preferences.userRoot().node("org/gephi/plugins/text2gephi/firststeps");prefs.put("locale","fr");prefs.put("serviceUrl","");
+        // All choices are possible on this real directed network with labels and existing groups.
+        ProjectController projects = Lookup.getDefault().lookup(ProjectController.class);
+        edt(() -> { projects.newProject(); return null; });
+        GraphModel graph = GephiFacts.model(projects.getCurrentWorkspace());
+        var groups = graph.getNodeTable().addColumn("modularity_class", Integer.class);
+        Node alice = graph.factory().newNode("a");
+        Node bob = graph.factory().newNode("b");
+        for (Node node : List.of(alice, bob)) {
+            node.setLabel(node == alice ? "Alice" : "Bob");
+            graph.getGraph().addNode(node);
+            node.setAttribute(groups, 0);
+        }
+        graph.getGraph().addEdge(graph.factory().newEdge(alice, bob, true));
         FirstStepsPanel p=edt(FirstStepsPanel::new);
         JFrame frame=edt(()->{JFrame f=new JFrame("Native Gephi localization QA");f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);f.add(p);f.setBounds(20,20,320,850);f.setVisible(true);return f;});
         for(int i=0;i<80&&(boolean)edt(()->field(p,"busy"));i++)Thread.sleep(100);
@@ -109,6 +125,7 @@ public final class LanguageScenario {
             edt(()->{frame.setSize(width,850);restore(p,"start");return null;});Thread.sleep(300);shot(p,"start-"+width);
             edt(()->{restore(p,"layout");return null;});Thread.sleep(300);shot(p,"layout-"+width);
             edt(()->{restore(p,"sizes");return null;});Thread.sleep(300);shot(p,"sizes-"+width);
+            edt(()->{restore(p,"communities");return null;});Thread.sleep(300);shot(p,"groups-"+width);
             edt(()->{restore(p,"start");((JToggleButton)field(p,"optional")).doClick();return null;});Thread.sleep(300);shot(p,"text-"+width);
             ok(edt(()->((JTextArea)field(p,"privacy")).getText()).equals(ui.getString("ui.text.offline")),"offline explanation at "+width+"px");
             edt(()->{((JTextArea)field(p,"draft")).setText("word ".repeat(101));return null;});shot(p,"text-limit-"+width);

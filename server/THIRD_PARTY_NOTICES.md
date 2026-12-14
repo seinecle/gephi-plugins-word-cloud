@@ -7,11 +7,11 @@ This is intellectual inspiration, not approval or endorsement of the beginner-or
 Pedagogical synthesis: https://seinecle.github.io/gephi-tutorials/
 
 Bundled dependencies:
-- Gson 2.13.2, Google Inc., Apache-2.0: https://github.com/google/gson/blob/main/LICENSE
-- Error Prone annotations 2.41.0, Google Inc., Apache-2.0: https://github.com/google/error-prone/blob/master/COPYING
-- SQLite JDBC 3.49.1.0, Xerial contributors, Apache-2.0/BSD-2-Clause: https://github.com/xerial/sqlite-jdbc/blob/3.49.1.0/LICENSE
+- Gson 2.15.0, Google Inc., Apache-2.0: https://github.com/google/gson/blob/main/LICENSE
+- Error Prone annotations 2.50.0, Google Inc., Apache-2.0: https://github.com/google/error-prone/blob/master/COPYING
+- SQLite JDBC 3.55.0.0, Xerial contributors, Apache-2.0/BSD-2-Clause: https://github.com/xerial/sqlite-jdbc/blob/3.55.0.0/LICENSE
 - Embedded SQLite native implementation, public domain: https://sqlite.org/copyright.html
-- SLF4J API/NOP 2.0.17, QOS.ch, MIT: https://www.slf4j.org/license.html
+- SLF4J API/NOP 2.0.20, QOS.ch, MIT: https://www.slf4j.org/license.html
 
 Shared fixture derived from NetworkX 3.5 weighted Les Misérables representation (BSD-3-Clause), credited to Donald E. Knuth's Stanford GraphBase (1993):
 https://github.com/networkx/networkx/blob/networkx-3.5/networkx/generators/social.py

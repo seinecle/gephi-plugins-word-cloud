@@ -19,11 +19,11 @@ flowchart TD
   importCheck --> csvHelp
   csvHelp --> open
   csvHelp --> understand
+  create --> example
   create --> texts
   create --> table
   create --> online
   create --> manual
-  create --> example
   texts --> handoff
   texts --> open
   table --> open
@@ -83,11 +83,11 @@ flowchart TD
   importCheck -->|"help"| csvHelp
   csvHelp -->|"file"| open
   csvHelp -->|"check / inspect"| understand
+  create -->|"discover"| example
   create -->|"texts"| texts
   create -->|"table"| table
   create -->|"online"| online
   create -->|"manual"| manual
-  create -->|"discover"| example
   texts -->|"cowo / resource:cowo"| handoff
   texts -->|"file"| open
   table -->|"edges"| open

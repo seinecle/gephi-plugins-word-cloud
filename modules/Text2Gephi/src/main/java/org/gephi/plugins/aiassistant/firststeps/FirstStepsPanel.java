@@ -18,12 +18,14 @@ import org.openide.util.Lookup;
 
 /** Native guided workspace. No legacy AgentEngine/provider or MCP is started here. */
 public final class FirstStepsPanel extends JPanel implements AutoCloseable {
+    private static final long serialVersionUID = 1L;
     public static final String NAME="Gephi assistant for your first steps";
     private final Workflow workflow=I18n.workflow();private final ResourceCatalog catalog=ResourceCatalog.load(workflow);
     private final Preferences settings=Preferences.userRoot().node("org/gephi/plugins/text2gephi/firststeps");
     private final Map<String,Session> sessions=new HashMap<>();
     private final ExecutorService worker=Executors.newSingleThreadExecutor(r->{Thread t=new Thread(r,"firststeps-local");t.setDaemon(true);return t;});
     private static final class ScrollCard extends JPanel implements Scrollable {
+        private static final long serialVersionUID = 1L;
         public Dimension getPreferredScrollableViewportSize(){return new Dimension(340,450);}
         public int getScrollableUnitIncrement(Rectangle r,int o,int d){return 20;}
         public int getScrollableBlockIncrement(Rectangle r,int o,int d){return 150;}
@@ -95,8 +97,8 @@ public final class FirstStepsPanel extends JPanel implements AutoCloseable {
         optional.addActionListener(e->{optionalText.setVisible(optional.isSelected());revalidate();if(optional.isSelected())SwingUtilities.invokeLater(()->{optionalText.scrollRectToVisible(new Rectangle(0,0,optionalText.getWidth(),optionalText.getHeight()));draft.requestFocusInWindow();});});add(bottom,BorderLayout.SOUTH);
         draft.getDocument().addDocumentListener(new DocumentListener(){public void insertUpdate(DocumentEvent e){count();}public void removeUpdate(DocumentEvent e){count();}public void changedUpdate(DocumentEvent e){count();}});
         config.addActionListener(e->configure());
-        back.addActionListener(e->{if(!busy){session.back();save();render();}});help.addActionListener(e->showHelp());start.addActionListener(e->navigate("start"));
-        stop.addActionListener(e->{cancellation.cancel();status.setText(msg("ui.stopping"));});check.addActionListener(e->inspect());
+        back.addActionListener(e->goBack());help.addActionListener(e->showHelp());start.addActionListener(e->navigate("start"));
+        stop.addActionListener(e->{cancellation.cancel();status.setText(msg("ui.stopping"));});check.addActionListener(e->runInspection(session.step().equals("manual") ? "understand" : null));
         historyButton.addActionListener(e->{JTextArea a=area();a.setText(String.join("\n",history));a.setColumns(38);a.setRows(16);JOptionPane.showMessageDialog(this,new JScrollPane(a),msg("ui.history.title"),JOptionPane.INFORMATION_MESSAGE);});
         submit.addActionListener(e->interpret());
         ProjectController pc=Lookup.getDefault().lookup(ProjectController.class);if(pc!=null)pc.addWorkspaceListener(listener);
@@ -107,42 +109,58 @@ public final class FirstStepsPanel extends JPanel implements AutoCloseable {
     private String storageKey(String key){try{return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(key.getBytes(java.nio.charset.StandardCharsets.UTF_8)));}catch(Exception e){throw new IllegalStateException(e);}}
     private void workspaceChanged(){
         if(closed||expectWorkspace)return;
-        cancellation.cancel();Workspace w=GephiFacts.current();String k=key(w);
+        cancellation.cancel();
+        // Inspect the newly selected workspace even when the previous worker is still unwinding.
+        taskSequence++;
+        busy = false;
+        Workspace w=GephiFacts.current();String k=key(w);
         String previousStep=session==null?null:session.step();String previousHandoff=session==null?"":session.handoff;String previousImport=session==null?"":session.importOrigin;
         session=sessions.computeIfAbsent(k,x->new Session(workflow.start()));
         if("importCheck".equals(previousStep)){session.restore("importCheck");session.handoff=previousHandoff;session.importOrigin=previousImport;}
         String raw=settings.get("checkpoint."+storageKey(k),"");
-        if(!raw.isBlank()&&session.step().equals(workflow.start()))lastCheckpoint=raw;
-        facts=GephiFacts.inspect(null);lastCheckpoint=raw.isBlank()?"":lastCheckpoint;render();inspect();
+        lastCheckpoint = session.step().equals(workflow.start()) ? raw : "";
+        facts = GephiFacts.inspect(null);
+        runInspection(null);
     }
+    private void goBack() {
+        if (busy) return;
+        session.back();
+        status.setText("");
+        save();
+        render();
+    }
+
     private void save(){
+        if (sessions.get(key(GephiFacts.current())) != session) return;
         JsonObject o=new JsonObject();o.addProperty("version",workflow.version());o.addProperty("step",session.step());o.addProperty("handoff",session.handoff);o.addProperty("importOrigin",session.importOrigin);o.addProperty("semantics",session.semantics.substring(0,Math.min(1024,session.semantics.length())));o.add("operations",new Gson().toJsonTree(session.operations()));o.add("details",new Gson().toJsonTree(session.details));
         settings.put("checkpoint."+storageKey(key(GephiFacts.current())),o.toString());
     }
-    private void navigate(String target){if(busy)return;status.setText("");workflow.step(target);session.go(target);history.add(workflow.step(target).copy(locale).title());if(history.size()>100)history.remove(0);save();render();}
+    private void navigate(String target){if(busy)return;lastCheckpoint="";status.setText("");workflow.step(target);session.go(target);history.add(workflow.step(target).copy(locale).title());if(history.size()>100)history.remove(0);save();render();}
     private void render(){
-        Workflow.Step step=workflow.step(session.step());objective.setText(step.copy(locale).title());explanation.setText(step.copy(locale).text());
+        Workflow.Step step=workflow.step(session.step());objective.setText(step.copy(locale).title());explanation.setText(GuideChoices.explanation(step, facts, locale));
         if(step.id().equals("empty")&&facts.nodes()>0&&!facts.usable())explanation.setText(msg("ui.filtered.explanation"));
         if(step.id().equals("understand")&&!session.semantics.isBlank())explanation.setText(msg("ui.semantics.known"));
         if(!session.handoff.isBlank()&&step.id().equals("handoff"))explanation.append("\n\n"+resourceText(session.handoff));
-        if(!session.semantics.isBlank())factsText.setText(summary()+"\n"+session.semantics);else factsText.setText(summary());
+        String context = summary();
+        if (step.id().equals("understand") && !session.semantics.isBlank()) context += "\n" + session.semantics;
+        factsText.setText(context);
         record.setText(step.id().equals("readResult")||step.id().equals("finish")?operationRecord():"");
         record.setVisible(!record.getText().isBlank());
         choices.removeAll();
         if(!lastCheckpoint.isBlank()&&step.id().equals("start")){button(msg("ui.resume"),()->resume(),choices);}
         if(step.id().equals("understand")&&session.semantics.isBlank())button(msg("ui.semantics.describe"),()->semantics(),choices);
-        for(Workflow.Choice c:step.choices()){
+        for (Workflow.Choice c : GuideChoices.available(step, facts)) {
             JButton b=button(c.label(locale),()->choose(step.id(),c.id()),choices);b.setEnabled(!busy);
             if(c.action()!=null&&isMutation(c.action())&&"completed".equals(session.operations().get(c.action()))) {
                 ((JTextArea)b.getClientProperty("wrappedLabel")).setText(c.label(locale)+msg("ui.completed.suffix"));
                 button(msg("ui.continue"),()->navigate(c.target()),choices);
-                button(msg("ui.repeat"),()->{session.allowRepeat(c.action());choose(step.id(),c.id());},choices);
+                button(msg("ui.repeat"), () -> choose(step.id(), c.id(), true), choices);
                 b.setEnabled(false);
             }
         }
         for(Component component:choices.getComponents())if(component instanceof JButton b)b.setEnabled(b.isEnabled()&&!busy);
         back.setText(msg("ui.back"));back.setToolTipText(msg("ui.back.tooltip"));help.setText(msg("ui.help"));optional.setText(msg("ui.optional"));optional.setToolTipText(msg("ui.optional.tooltip"));privacy.setText(msg(serviceUrl.isBlank()?"ui.text.offline":"ui.privacy"));start.setText(msg("ui.changeGoal"));check.setText(msg("ui.recheck"));stop.setText(msg("ui.stop"));submit.setText(msg("ui.submit"));
-        for(JButton b:List.of(back,help,start,check))b.setEnabled(!busy);stop.setEnabled(busy);count();card.revalidate();card.repaint();
+        for(JButton b:List.of(back,help,start,check))b.setEnabled(!busy);stop.setEnabled(busy && session.running());count();card.revalidate();card.repaint();
         if(!lastRenderedStep.equals(step.id())){lastRenderedStep=step.id();SwingUtilities.invokeLater(()->storyScroll.getVerticalScrollBar().setValue(0));}
     }
     private JButton button(String text,Runnable task,JPanel parent){
@@ -151,7 +169,12 @@ public final class FirstStepsPanel extends JPanel implements AutoCloseable {
     private String summary(){
         if(facts.workspace()==null)return msg("ui.workspace.none");
         String dir=switch(facts.direction()){case "directed"->msg("ui.directed");case "mixed"->msg("ui.mixed");default->msg("ui.undirected");};
-        return facts.workspace().getName()+"\n"+msg("ui.total")+facts.nodes()+msg("ui.nodes")+facts.edges()+msg("ui.edges")+dir+"\n"+msg("ui.visible.counts",facts.visibleNodes(),facts.visibleEdges())+(facts.filtered()?msg("ui.filtered.suffix"):"")+"\n"+(facts.communities()?msg("ui.communities.existing"):"");
+        String counts = facts.workspace().getName() + "\n" + msg("ui.total.counts", facts.nodes(), facts.edges());
+        if (facts.edges() > 0) counts += " — " + dir;
+        if (facts.filtered()) {
+            counts += "\n" + msg("ui.visible.counts", facts.visibleNodes(), facts.visibleEdges()) + msg("ui.filtered.suffix");
+        }
+        return counts;
     }
     private String operationRecord(){StringBuilder b=new StringBuilder(msg("ui.record"));session.operations().forEach((a,s)->{
             String name=a.startsWith("step:")?workflow.step(a.substring(5)).copy(locale).title():workflow.steps().stream().flatMap(x->x.choices().stream()).filter(c->a.equals(c.action())).map(c->c.label(locale)).findFirst().orElse(a);
@@ -164,8 +187,9 @@ public final class FirstStepsPanel extends JPanel implements AutoCloseable {
     private void showHelp(){why();}
     private void why(){
         Workflow.Step step=workflow.step(session.step());
-        List<String> options=step.choices().stream().map(c->c.label(locale)+(c.action()!=null&&"completed".equals(session.operations().get(c.action()))?msg("ui.completed.suffix"):"")).toList();
-        new HelpPanel(step,locale,options,summary()).showDialog(this);
+        List<String> options=GuideChoices.available(step, facts).stream().map(c->c.label(locale)+(c.action()!=null&&"completed".equals(session.operations().get(c.action()))?msg("ui.completed.suffix"):"")).toList();
+        String network = session.semantics.isBlank() ? summary() : summary() + "\n" + session.semantics;
+        new HelpPanel(step, locale, options, network, explanation.getText()).showDialog(this);
     }
     private void semantics(){JTextArea a=new JTextArea(session.semantics,4,25);a.setLineWrap(true);a.setWrapStyleWord(true);if(JOptionPane.showConfirmDialog(this,new JScrollPane(a),msg("ui.semantics.title"),JOptionPane.OK_CANCEL_OPTION)==JOptionPane.OK_OPTION){session.semantics=a.getText().substring(0,Math.min(1024,a.getText().length()));save();render();}}
     private void resume(){
@@ -179,75 +203,189 @@ public final class FirstStepsPanel extends JPanel implements AutoCloseable {
     }
     private static boolean isMutation(String action){return !action.equals("inspect")&&!action.equals("import")&&!action.startsWith("resource:");}
     private void choose(String source,String choiceId){
-        if(busy||!source.equals(session.step()))return;Workflow.Choice c=workflow.choice(source,choiceId);
+        choose(source, choiceId, false);
+    }
+
+    private boolean allowed(Workflow.Choice choice, boolean repeat) {
+        String reason = GuideChoices.blocked(choice.action(), facts);
+        if (reason != null) {
+            status.setText(I18n.error(reason));
+            return false;
+        }
+        if (!repeat && choice.action() != null && "completed".equals(session.operations().get(choice.action()))) {
+            status.setText(msg("ui.alreadyDone"));
+            return false;
+        }
+        return true;
+    }
+
+    /** Modal Swing dialogs can process a workspace change before returning to us. */
+    private boolean stillCurrent(Session owner, long revision, GephiFacts snapshot) {
+        if (closed || busy || owner != session || revision != session.revision() || snapshot != facts) return false;
+        if (!snapshot.unchanged()) {
+            status.setText(I18n.error("GRAPH_CHANGED"));
+            return false;
+        }
+        return true;
+    }
+
+    private void choose(String source, String choiceId, boolean repeat) {
+        if (busy || closed || !source.equals(session.step())) return;
+        Workflow.Choice c = workflow.choice(source, choiceId);
+        if (!allowed(c, repeat)) return;
         if(c.action()==null){if(choiceId.equals("skip"))session.skip(source);if(source.equals("handoff")&&choiceId.equals("instructions")){
                 String origin=session.handoff.equals("cowo")?"texts":session.handoff.equals("vosviewer")?"bibliographic":"table";
                 JOptionPane.showMessageDialog(this,workflow.step(origin).copy(locale).text()+"\n\n"+resourceText(session.handoff),NAME,JOptionPane.INFORMATION_MESSAGE);return;}navigate(c.target());return;}
         String action=c.action();
-        if(action.equals("inspect")){runInspection(c.target(),source.equals("manual"));return;}
+        if(action.equals("inspect")){runInspection(c.target());return;}
         if(action.equals("import")){
             javax.swing.Action nativeOpen=Actions.forID("File","org.gephi.desktop.project.actions.OpenFile");
             if(nativeOpen==null||!nativeOpen.isEnabled()){status.setText(msg("ui.import.native"));return;}
             session.importOrigin=key(GephiFacts.current());navigate("importCheck");nativeOpen.actionPerformed(new java.awt.event.ActionEvent(this,0,"firststeps"));return;
         }
         if(action.startsWith("resource:")){handoff(action.substring(9));return;}
+        Session owner = session;
+        long revision = session.revision();
+        GephiFacts snapshot = facts;
         Path path=null;boolean overwrite=false;
         if(action.startsWith("export")){
             JFileChooser fc=new JFileChooser();String ext=action.equals("exportSvg")?"svg":"png";fc.setSelectedFile(new java.io.File("network."+ext));fc.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(ext.toUpperCase(Locale.ROOT),ext));
             if(fc.showSaveDialog(this)!=JFileChooser.APPROVE_OPTION)return;path=fc.getSelectedFile().toPath();if(!path.toString().toLowerCase(Locale.ROOT).endsWith("."+ext))path=Path.of(path+"."+ext);
             if(Files.exists(path)){if(JOptionPane.showConfirmDialog(this,msg("ui.overwrite"),NAME,JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION)return;overwrite=true;}
         }
+        boolean creates = action.equals("example") || action.equals("newWorkspace");
+        // A fresh workspace does not read or change the old graph. Manual edits there are harmless.
+        if (creates ? !snapshot.matchesCurrent() : !stillCurrent(owner, revision, snapshot)) return;
+        if (repeat) session.allowRepeat(action);
         if(!session.begin(action))return;long lease=++taskSequence;
-        boolean creates=action.equals("example")||action.equals("newWorkspace");expectWorkspace=creates;busy=true;cancellation=new CancellationToken();CancellationToken token=cancellation;Session owner=session;Workspace ws=GephiFacts.current();Path output=path;boolean replace=overwrite;status.setText(msg("ui.running"));render();
+        expectWorkspace=creates;busy=true;cancellation=new CancellationToken();CancellationToken token=cancellation;Workspace ws=snapshot.workspace();Path output=path;boolean replace=overwrite;status.setText(msg("ui.running"));render();
         CompletableFuture.supplyAsync(()->{try{
             GephiFacts current=GephiFacts.inspect(ws);if(!creates&&!current.matchesCurrent())throw new IllegalStateException("WORKSPACE_CHANGED");
-            if(!creates&&(current.version()!=facts.version()||current.view()!=facts.view()))throw new IllegalStateException("GRAPH_CHANGED");
-            return action.equals("example")?GephiActions.example(token):action.equals("newWorkspace")?GephiActions.createWorkspace(msg("ui.workspace.manual"),token):GephiActions.execute(action,current,token,p->SwingUtilities.invokeLater(()->{if(busy&&owner==session)status.setText(I18n.progress(p));}),output,replace);
+            if(!creates&&(current.version()!=snapshot.version()||current.view()!=snapshot.view()))throw new IllegalStateException("GRAPH_CHANGED");
+            return action.equals("example")?GephiActions.example(token):action.equals("newWorkspace")?GephiActions.createWorkspace(msg("ui.workspace.manual"),token):GephiActions.execute(action,current,token,p->SwingUtilities.invokeLater(()->{if(busy&&owner==session&&lease==taskSequence)status.setText(I18n.progress(p));}),output,replace);
         }catch(Exception e){throw new CompletionException(e);}},worker).whenComplete((result,error)->SwingUtilities.invokeLater(()->{
             if(closed)return;if(lease!=taskSequence){owner.end(action,"cancelled");return;}busy=false;expectWorkspace=false;boolean cancelled=token.isCancelled();boolean accepted=error==null&&!cancelled&&result.workspace()==GephiFacts.current();
-            if(accepted){var model=GephiFacts.model(result.workspace());accepted=model.getGraph().getVersion()==result.facts().version()&&model.getVisibleView()==result.facts().view();}
+            if (accepted) accepted = result.facts().unchanged();
             owner.end(action,accepted?"completed":cancelled?"cancelled":"failed");
             if(accepted){
                 if(creates){session=sessions.computeIfAbsent(key(result.workspace()),x->new Session(workflow.start()));session.restoreOperation(action,"completed");if(action.equals("example"))session.semantics=msg("ui.semantics.example");}
-                session.rememberDetail(action,result.detail());facts=result.facts();navigate(c.target());status.setText(msg("ui.verified")+I18n.detail(action,result.detail()));
-            }else{if(owner!=session)workspaceChanged();status.setText(msg("ui.failed.prefix")+safeError(error));}
-            save();render();
+                session.rememberDetail(action, result.detail());
+                facts = result.facts();
+                navigate(c.target());
+                status.setText(result.observation().isBlank()
+                        ? msg("ui.verified") + I18n.detail(action, result.detail()) : result.observation());
+            } else {
+                if (owner != session || !snapshot.matchesCurrent()) workspaceChanged();
+                status.setText(msg("ui.failed.prefix") + safeError(error));
+                save();
+                render();
+            }
         }));
     }
     private String safeError(Throwable error){if(error==null)return "";Throwable root=error;while(root.getCause()!=null)root=root.getCause();return I18n.error(root.getMessage()==null?"":root.getMessage());}
-    private void inspect(){runInspection(null,false);}
-    private void runInspection(String target,boolean requireEdge){
-        if(busy)return;long lease=++taskSequence;busy=true;Workspace w=GephiFacts.current();Session owner=session;status.setText(msg("ui.inspecting"));render();
-        CompletableFuture.supplyAsync(()->GephiFacts.inspect(w),worker).whenComplete((result,error)->SwingUtilities.invokeLater(()->{
-            if(closed||lease!=taskSequence)return;busy=false;if(error==null&&w==GephiFacts.current()&&owner==session){facts=result;status.setText(msg("ui.inspected"));
-                if(target!=null){if((session.step().equals("importCheck")||session.step().equals("csvHelp"))&&(session.importOrigin.isBlank()||session.importOrigin.equals(key(w)))){
-                    status.setText(msg("ui.import.unverified"));
-                }else if(requireEdge&&facts.nodes()==0){status.setText(msg("ui.manual.nodes"));}else if(!facts.usable())navigate("empty");else if(requireEdge&&facts.edges()==0){status.setText(msg("ui.manual.edges"));}else navigate(session.semantics.isBlank()?target:target.equals("understand")?"menu":target);}
-                else if(!workflow.step(session.step()).prerequisite().equals("none")&&!facts.usable())navigate("empty");
-            }
-            if(error!=null)status.setText(msg("ui.inspection.failed"));render();
-        }));
+    private void runInspection(String target) {
+        if (busy) return;
+        long lease = ++taskSequence;
+        busy = true;
+        Workspace workspace = GephiFacts.current();
+        Session owner = session;
+        owner.invalidate();
+        status.setText(msg("ui.inspecting"));
+        render();
+        CompletableFuture.supplyAsync(() -> GephiFacts.inspect(workspace), worker)
+                .whenComplete((result, error) -> SwingUtilities.invokeLater(() -> {
+                    if (closed || lease != taskSequence) return;
+                    busy = false;
+                    if (error != null) {
+                        status.setText(msg("ui.inspection.failed"));
+                    } else if (owner == session && workspace == GephiFacts.current()) {
+                        facts = result;
+                        afterInspection(target);
+                    }
+                    render();
+                }));
     }
+
+    private void afterInspection(String target) {
+        status.setText(msg("ui.inspected"));
+        String step = session.step();
+        if (target == null) {
+            if (!workflow.step(step).prerequisite().equals("none") && !facts.usable()) navigate("empty");
+            return;
+        }
+        if ((step.equals("importCheck") || step.equals("csvHelp"))
+                && (session.importOrigin.isBlank() || session.importOrigin.equals(key(facts.workspace())))) {
+            status.setText(msg("ui.import.unverified"));
+        } else if (step.equals("manual") && facts.filtered() && facts.visibleNodes() < facts.nodes()
+                && facts.visibleNodes() < 2) {
+            status.setText(msg("ui.manual.filtered"));
+        } else if (step.equals("manual") && facts.visibleNodes() < 2) {
+            status.setText(msg(facts.visibleNodes() == 0 ? "ui.manual.nodes" : "ui.manual.second"));
+        } else if (step.equals("manual") && facts.visibleEdges() == 0) {
+            status.setText(msg(facts.edges() > 0 ? "ui.manual.filtered" : "ui.manual.edges"));
+        } else if (!facts.usable()) {
+            navigate("empty");
+        } else {
+            navigate(!session.semantics.isBlank() && target.equals("understand") ? "menu" : target);
+        }
+    }
+
     private JsonObject resource(String id){return new Gson().toJsonTree(catalog.get(id)).getAsJsonObject();}
     private String resourceText(String id){JsonObject r=resource(id);return r.get("name").getAsString()+"\n"+r.get("url").getAsString()+"\n"+msg("ui.resource.caution");}
     private void handoff(String id){session.handoff=id;save();navigate("handoff");try{org.openide.awt.HtmlBrowser.URLDisplayer.getDefault().showURL(URI.create(resource(id).get("url").getAsString()).toURL());}catch(Exception e){status.setText(msg("ui.resource.open"));}}
     private void configure(){
         SettingsPanel panel=new SettingsPanel(serviceUrl,settings.get("configuredServiceUrl",IntentClient.DEFAULT_ENDPOINT));
         panel.showDialog(this,result->{
+            if (!serviceUrl.equals(result.serviceUrl())) {
+                session.invalidate();
+                status.setText("");
+            }
             serviceUrl=result.serviceUrl();settings.put("serviceUrl",serviceUrl);
             settings.put("configuredServiceUrl",result.rememberedUrl());render();
         });
     }
-    private void interpret(){
-        if(serviceUrl.isBlank()||busy||intentBusy||TextLimits.error(draft.getText())!=null)return;
-        String step=session.step(),text=draft.getText();Session owner=session;long revision=session.revision();Workspace w=GephiFacts.current();intentBusy=true;count();status.setText(msg("ui.interpreting"));
-        CompletableFuture.supplyAsync(()->{try{return IntentClient.resolve(serviceUrl,workflow,step,locale,text);}catch(Exception e){throw new CompletionException(e);}},intents).whenComplete((r,error)->SwingUtilities.invokeLater(()->{
-            if(closed)return;intentBusy=false;count();if(owner!=session||owner.revision()!=revision||w!=GephiFacts.current()||!step.equals(session.step()))return;
-            if(error!=null||!"OK".equals(r.status())){status.setText(error==null&&"DAILY_BUDGET_EXHAUSTED".equals(r.status())?msg("ui.budget.exhausted"):msg("ui.text.unavailable"));return;}
-            switch(r.intent()){
-                case "HELP"->why();case "START"->navigate("start");case "BACK"->{session.back();save();render();}
-                case "NONE","OUT_OF_SCOPE"->status.setText(msg("ui.noMatch"));
-                default->{Workflow.Choice c=workflow.choice(step,r.intent());if(JOptionPane.showConfirmDialog(this,msg("ui.confirmIntent")+c.label(locale),NAME,JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION)choose(step,c.id());}
+    private void interpret() {
+        String text = draft.getText();
+        if (serviceUrl.isBlank() || busy || intentBusy || TextLimits.error(text) != null) return;
+        String endpoint = serviceUrl;
+        String step = session.step();
+        Session owner = session;
+        long revision = session.revision();
+        GephiFacts snapshot = facts;
+        intentBusy = true;
+        count();
+        status.setText(msg("ui.interpreting"));
+        CompletableFuture.supplyAsync(() -> {
+            try {
+                return IntentClient.resolve(endpoint, workflow, step, locale, text);
+            } catch (Exception e) {
+                throw new CompletionException(e);
+            }
+        }, intents).whenComplete((response, error) -> SwingUtilities.invokeLater(() -> {
+            if (closed) return;
+            intentBusy = false;
+            count();
+            if (!stillCurrent(owner, revision, snapshot)) return;
+            if (error != null || !"OK".equals(response.status())) {
+                status.setText(msg(error == null && "DAILY_BUDGET_EXHAUSTED".equals(response.status())
+                        ? "ui.budget.exhausted" : "ui.text.unavailable"));
+                return;
+            }
+            status.setText("");
+            switch (response.intent()) {
+                case "HELP" -> why();
+                case "START" -> navigate("start");
+                case "BACK" -> goBack();
+                case "NONE", "AMBIGUOUS", "OUT_OF_SCOPE" -> status.setText(msg("ui.noMatch"));
+                default -> {
+                    Workflow.Choice choice = workflow.choice(step, response.intent());
+                    if (!allowed(choice, false)) return;
+                    int answer = JOptionPane.showConfirmDialog(this, msg("ui.confirmIntent") + choice.label(locale),
+                            NAME, JOptionPane.YES_NO_OPTION);
+                    if (answer == JOptionPane.YES_OPTION && stillCurrent(owner, revision, snapshot)) {
+                        choose(step, choice.id());
+                    }
+                }
             }
         }));
     }

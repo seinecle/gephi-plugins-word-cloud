@@ -2,9 +2,9 @@
 
 ## Lineage and reuse
 
-This directory initially contained only `prompt/` and `private/`, no Git repository or source checkout. The reference branch was fetched **into this same directory**, preserving those files. Baseline commit: `9ba44de981714b8c376caf0d7b855975f61ae096`. Local branch: `feature/first-steps`; no commit/push/public release was performed.
+This directory initially contained only `prompt/` and `private/`, no Git repository or source checkout. The reference branch was fetched **into this same directory**, preserving those files. Baseline commit: `9ba44de981714b8c376caf0d7b855975f61ae096`. The assistant lives on `feature/first-steps`. See the [release guide](release.md).
 
-Audit found the Java Swing/NetBeans dock, identity `org.gephi.plugins.text2gephi`, target Gephi 0.11.1/release17, registry handlers, legacy provider/agent loop, snapshots, cancellation and disabled-by-default MCP. The existing 59-test baseline compiled and packaged. (Current test totals are in verification.md.)
+Audit found the Java Swing/NetBeans dock, identity `org.gephi.plugins.text2gephi`, target Gephi 0.11.1/release17, registry handlers, legacy provider/agent loop, snapshots, cancellation and disabled-by-default MCP. The existing 59-test baseline compiled and packaged. (Current test totals are in [the review](review.md).)
 
 Reuse: public Gephi/NetBeans APIs and the same registered TopComponent/action IDs; CancellationToken; existing native PNG DPI writer; preserved adapted-code notices, key settings and historical handlers. The old AgentEngine/provider UI/MCP remain internal but are not started or invoked by the beginner panel. New bindings capture a workspace-specific GraphModel instead of blindly calling handlers whose workspace lookup could change mid-action. No visual Undo is advertised; existing destructive snapshot coverage is not repurposed into a false visual Undo promise.
 
@@ -15,7 +15,9 @@ Reuse: public Gephi/NetBeans APIs and the same registered TopComponent/action ID
 - `firststeps/I18n.java`: native NetBeans `NbBundle` lookup using Gephi’s locale; no plugin-specific language preference. See [localization source, generation and tests](i18n.md).
 - `shared/.../Session.java`: navigation/history, revision and completed/skipped operation state. Restore does not execute anything.
 - `shared/.../TextLimits.java`, `IntentProtocol.java`, `BoundedHttp.java`: identical text/JSON/protocol boundaries for plugin/server.
-- `firststeps/GephiFacts.java`: local workspace/count/direction/filter observations.
+- `firststeps/GephiFacts.java` captures the visible graph under a read lock. A lightweight identity and version check detects edits while a dialog or request is open.
+- `firststeps/GuideChoices.java` checks the same prerequisites in the panel, Help, optional suggestions and worker. Keep the workflow IDs stable. Cover new restrictions in GuideChoicesTest.
+- The sizing observation may show a local name or string ID. Keep it transient. Store only numeric results in checkpoints.
 - `firststeps/GephiActions.java`: explicit bounded action allowlist implementation; captured models, native exporters and result checks.
 - `firststeps/FirstStepsPanel.java`: native responsive rendering, local checkpoints, optional semantic descriptions and explicit choice execution. One worker serializes actions off the EDT; a separate optional-intent worker cannot hold up local buttons; UI updates are on the EDT. Workspace switches cancel/discard old work, network responses are revision-checked, and graph locks never span network/dialogs.
 - `firststeps/IntentClient.java`: HTTP boundary only; no provider credential/template knowledge.

@@ -1,60 +1,58 @@
 # Gephi assistant for your first steps
 
-A native docked beginner guide for **Gephi 0.11.1**, compiled for **Java 17**. It helps you understand a graph, choose one concrete action, verify it, and take the next step. It is **not unrestricted chat or an autonomous agent**.
+**Which character in Les Misérables appears with the most other characters?** Open the example, make the most connected characters bigger, then show their names. The assistant walks you through these steps inside Gephi. You can try the whole exercise offline, without a key or an account.
 
-## Install and start
+## Install the experimental plugin
 
-1. Build with `mvn -B -ntp -f modules/Text2Gephi/pom.xml clean verify` (JDK 17+; bytecode release 17).
-2. In Gephi: Tools → Plugins → Downloaded → Add Plugins. Select
-   `modules/Text2Gephi/target/nbm/text2gephi-0.2.1.nbm`, install and restart if requested.
-3. Open Window → **Gephi assistant for your first steps**.
+1. [Download the NBM from Nocode Functions](https://nocodefunctions.com/gephi-plugins/). Keep the file as it is. This experimental build is distributed outside Gephi’s plugin catalogue.
+2. In Gephi Desktop, open **Tools → Plugins → Downloaded → Add Plugins**. Select the `.nbm`, tick the plugin and choose **Install**. If Gephi asks about an unsigned plugin, check the source and [download checksum](docs/release.md#check-a-download) before deciding whether to continue. Restart if requested.
+3. Open **Window → Gephi assistant for your first steps**. If the panel is missing, check **Tools → Plugins → Installed**.
 
-There is no first-launch account, key, provider or MCP configuration. Choose:
+Tested on Gephi Desktop **0.11.1 and 0.11.4**. The assistant follows Gephi’s language in English, French, German, Italian and simplified Chinese. See [language selection](docs/i18n.md) for the Italian launcher option.
 
-- **My network is already open in Gephi: help me explore it.**
-- **I have a network: help me open it in Gephi.**
-- **I don't have a network yet: help me create one.**
+## Start with one question
 
-The plugin follows Gephi’s native language setting (restart after changing it): **English, French, simplified Chinese (Mandarin), Italian and German**. Unsupported languages fall back to English. Gephi 0.11.1 does not list Italian in its language menu; launch it with the native `--locale it:IT` option. See [native localization and verification](docs/i18n.md). All buttons and graph operations work offline. Only deliberate external-resource handoffs open your system browser.
+| What you have | First choice | What to check |
+| --- | --- | --- |
+| No data yet | **I don’t have a network yet → Try Les Misérables** | The new workspace should show 77 characters and 254 links. |
+| A file | **I have a network → Choose a file…** | For a CSV of connections, choose an edges table. Read the report and import into a new workspace. |
+| A network already open | **My network is already open in Gephi** | Check the counts. Filters can hide part of a network. |
 
-Creation offers texts, a table, a bibliographic/general online source, manual Data Laboratory creation, or a bundled attributed **Les Misérables** example. The example creates a named **new workspace**, not an overwrite. Existing graph files/projects and CSV tables use Gephi's installed native workflows; review the report and select a new destination. Cancelled, unchanged or empty imports are not called successful.
+Follow [two short exercises with answers](docs/first-network.md) or [download the three-person CSV](docs/messages.csv). You can also build a small network by hand. Add two elements and a link in Gephi, then click **Recheck**.
 
-## Guided exploration
+## Read the drawing
 
-The five localizations use everyday terms: networks, elements, links and groups. The size controls count all links, links coming in or links going out; ForceAtlas2 is explained as a first arrangement to try. The free-text instruction asks what you want to do with the network; privacy details remain in Settings. See [the wording pass](docs/wording.md).
+- **Arrange** uses ForceAtlas2 to move elements. Nearby circles can be worth investigating. Check the actual links between them.
+- **Size** counts the visible links of each element. For arrows you can distinguish senders from recipients. A tie can give several circles the same size.
+- **Color groups** suggests groups from the pattern of links. If you reuse earlier groups, check that they still fit edits you made.
+- **Show names** uses the Label column. If your file only has IDs, enter names in Gephi’s Data Laboratory.
+- **Save** an editable project with **File → Save As**. Export SVG or PNG to share a picture.
 
-Inspect visible/total counts and actual directedness; optionally describe node/edge meaning locally. Then choose or skip:
+Skip any step. **Back** changes the page and leaves your drawing intact. **Repeat** runs a completed action again. **Stop** can leave partial changes. Save a copy before experimenting. For large networks the guide points you to Gephi’s own controls. [Troubleshooting](docs/first-network.md#when-the-result-looks-wrong) covers missing arrows, equal sizes and overlapping names.
 
-1. Arrange nodes with bounded ForceAtlas2 (single-node/edgeless fallback).
-2. Size by total degree, or directed incoming/outgoing degree.
-3. Compute/color structural communities, or explicitly reuse assignments with uncertain freshness.
-4. Show labels or optionally spread coordinates slightly.
-5. Read the actual action record; adjust, save SVG/PNG or finish.
+## Optional messages
 
-No automatic analysis/styling pipeline, filters or graph deletion. Layout/statistics expose Stop. Partial changes can remain after stopping. **Back is navigation, not Undo**; the guide does not offer visual Undo. Export is never described as undoable. Completed actions cannot replay via Back/resume; repeating requires an explicit Repeat control. Large/unsupported graphs receive native-control guidance rather than unbounded computation.
+Buttons run locally. Only **Submit** sends what you type to the [routing service](docs/server.md) and its TypeSafe JEV Choice provider. The request includes the step, workflow version, language, request ID and empty context. The plugin does not attach graph data, files or history. Leave private information out of your message. The service suggests a choice for you to confirm.
 
-## Optional free-text routing
+Messages are limited to 100 words. An over-limit draft stays editable. Turn off sending in **Settings** for offline use. The default endpoint is `https://nocodefunctions.com/v1/intent`. Saved preferences are preserved. The hosted 0.2.0 router supports English and French. The five local guides work independently of the server.
 
-“You can also answer in your own words” submits at most **100 words**, with a live counter and preserved over-limit draft. Each word is a maximal run between Unicode whitespace/space separators; apostrophes/hyphens stay inside words. The identical server rule also rejects text above 8,192 UTF-8 bytes and JSON bodies above 16 KiB.
+## Build and contribute
 
-Only explicitly submitted text, locale, current step/version, request ID and an empty bounded context object go to the operator's routing service, then to TypeSafe **JEV Choice**. No graph labels, graph files, attributes or transcript uploads. Buttons, graph permissions and confirmations remain local. Suggested text choices are shown for confirmation, not silently executed. No end-user key/login is needed, and there is no embedded application secret.
-
-**Current safety state:** following explicit operator acceptance, the server can use the published-tariff conservative policy: **USD 0.003 reserved per attempt**, no refunds for completed/error attempts, and **USD 1.00/day global local accounting** in Europe/Paris (at most 333 attempts on an otherwise empty day). This is a **local tariff-based control, not a TypeSafe-enforced cap or an absolute invoice guarantee**. Operator-local configuration selects the policy; distributable defaults remain disabled. Pinned model/usage checks, singleton transactional accounting, idempotency and no automatic retries remain enforced. Missing/invalid/over-limit usage or changed model halts paid admission and signals a persistent kill switch. See the verification report for the small budget-gated real smoke test; fake tests remain free.
-
-The public service is deployed at **https://nocodefunctions.com/v1/intent** on the existing HTTPS domain. Fresh plugin profiles use that endpoint by default; text is sent only on explicit Submit. Existing saved service settings are preserved, including an empty offline setting. Settings (gear) now offer an explicit message-sending checkbox; turn it off for strictly offline use. The address is kept for later and is editable under Advanced options. The public download at **https://nocodefunctions.com/gephiassistant/** still serves **0.2.0**. **0.2.1 is built and verified locally, not deployed**; the production router still accepts EN/FR only until the matching server update is deployed. Local buttons and explanations in all five languages work without that update. See [server operations](docs/server.md), [API/budget design](docs/api-budget.md) and [verification](docs/verification.md).
-
-## Server and developer commands
+Use JDK 17 and Maven on the **feature/first-steps** branch. The repository’s default branch belongs to a different plugin.
 
 ```sh
-mvn -B -ntp -f server/pom.xml clean verify
-java -jar server/target/routing-server-0.2.1.jar            # distributable defaults: paid dispatch closed
-java -Drouting.config=/path/to/isolated-diagnostic.properties -jar server/target/routing-server-0.2.1.jar --fake  # separate diagnostic runtime, never the paid ledger
-curl http://127.0.0.1:9065/health
+mvn -B -ntp verify --file pom.xml
+mvn -B -ntp verify --file server/pom.xml
+python3 scripts/generate-localizations.py --check
+python3 scripts/generate-workflow-docs.py --check
+python3 -B -m unittest discover -s scripts/release
 ```
 
-Artifacts build independently; no Python/Node/browser runtime is required by either artifact. `scripts/qa` uses a test-only Java agent and Xvfb to exercise actual Gephi; it is not packaged. [Developer guide](docs/developer.md), [verified resources](docs/resources.md), [dataset provenance](docs/dataset.md), [workflow diagram](docs/workflow.md).
+Install the file under `modules/Text2Gephi/target/nbm/`. The server is a separate artifact. Neither runtime requires Python or Node. Keep private settings and ledgers outside the checkout and all public files. The ignored `private/` directory is never packaged.
 
-`private/` is ignored and never packaged. Preserve `private/private.properties`; never copy its values into configuration samples, plugin settings, issues or logs. The routing ledger and fingerprint key belong under private runtime storage, not under a web root.
+- [Feature review and verification](docs/review.md) · [Developer guide](docs/developer.md) · [Major releases](docs/release.md)
+- [Workflow diagram](docs/workflow.md) · [External resources](docs/resources.md) · [Example data and license](docs/dataset.md)
+- [Server operations](docs/server.md) · [API, limits and billing](docs/api-budget.md) · [Earlier verification](docs/verification.md)
 
 ## Credits, license and retained names
 
